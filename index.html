@@ -396,25 +396,32 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Final seamless hero/header alignment */
+/* Seamless header: normal document flow, same fixed hero image behind it. */
 .hdr,
 .hdr.solid{
-  position:absolute !important;
-  top:0; left:0; right:0; width:100%;
-  background:transparent !important;
+  position:relative !important;
+  inset:auto !important;
+  width:100%;
+  background:linear-gradient(90deg,rgba(6,15,30,.58),rgba(8,24,43,.48)),url("hero-innova.jpg") center top/cover fixed no-repeat !important;
   box-shadow:none !important;
   border:0 !important;
   backdrop-filter:none !important;
 }
-/* The hero image is now the single continuous background behind the header too. */
-.hero{padding-top:150px}
-.hdr-left .lang{margin-left:92px}
+.hdr .wrap{min-height:112px}
+.hdr-left{gap:5px}
+.hdr-left .lang{margin-left:92px;align-self:flex-start}
+/* Start the hero copy just below the compact header; avoid the oversized blank gap. */
+.hero{padding-top:24px}
+.hero-bg{background-image:url("hero-innova.jpg");background-position:center top;background-size:cover;background-attachment:fixed}
 @media (max-width:699px){
-  .hero{padding-top:230px}
+  .hdr .wrap{min-height:116px;padding-top:9px;padding-bottom:9px;}
+  .hdr-left{gap:4px}
+  .brand img{max-height:54px}
   .hdr-left .lang{margin-left:88px;align-self:flex-start}
+  .hero{padding-top:22px}
 }
 @media (min-width:700px) and (max-width:1099px){
-  .hero{padding-top:165px}
+  .hero{padding-top:28px}
 }
 
 </style>
@@ -922,7 +929,6 @@ function setTab(id, scroll){
   $("#common-trip").hidden = id === "sharing";
   $("#cm-addr-wrap").hidden = id === "buses";
   $("#err").classList.remove("on");
-  const tb = $("#t-"+id); if(tb) tb.scrollIntoView({block:"nearest", inline:"nearest"});
   update();
   if(scroll) $("#book").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
 }
@@ -1110,6 +1116,7 @@ function renderPage(){
 
 /* ---------------- language ---------------- */
 function applyLang(l){
+  const savedScrollY = window.scrollY;
   L = l === "mr" ? 1 : 0;
   document.documentElement.lang = L ? "mr" : "en";
   $$("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === (L?"mr":"en")));
@@ -1118,6 +1125,7 @@ function applyLang(l){
   renderTabs(); renderSharing(); renderOneway(); renderAirport(); renderPerkm(); renderDarshan(); renderPackages(); renderBuses(); renderPage();
   setTab(S.tab);
   try{ localStorage.setItem("gk_lang", L?"mr":"en"); }catch(e){}
+  requestAnimationFrame(() => window.scrollTo({top:savedScrollY, left:0, behavior:"instant"}));
 }
 
 /* ---------------- events ---------------- */
