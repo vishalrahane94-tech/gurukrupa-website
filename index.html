@@ -85,6 +85,24 @@ a{color:inherit;text-decoration:none}
 .call-btn svg{width:16px;height:16px}
 @media (min-width:1100px){.nav{display:flex}.call-btn{display:inline-flex}}
 @media (min-width:700px) and (max-width:1099px){.call-btn{display:inline-flex}}
+/* Keep the phone number visible in the mobile header as well. */
+@media (max-width:699px){
+  .hdr .wrap{height:68px;padding-left:14px;padding-right:14px;gap:8px}
+  .brand img{height:36px;width:auto;max-width:clamp(105px,32vw,140px)}
+  .hdr-actions{gap:6px}
+  .lang button{font-size:12px;padding:6px 8px}
+  .lang button[data-l="mr"]{font-size:13px}
+  .call-btn{display:inline-flex;padding:8px 9px;font-size:11px;gap:5px;white-space:nowrap}
+  .call-btn svg{width:13px;height:13px}
+}
+@media (max-width:370px){
+  .hdr .wrap{padding-left:10px;padding-right:10px;gap:5px}
+  .brand img{max-width:108px;height:auto}
+  .hdr-actions{gap:4px}
+  .lang button{padding:6px 6px;font-size:11px}
+  .lang button[data-l="mr"]{font-size:12px}
+  .call-btn{padding:7px 7px;font-size:10px}
+}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--n950);color:#fff;padding:110px 0 56px;overflow:hidden}
@@ -94,7 +112,7 @@ a{color:inherit;text-decoration:none}
   linear-gradient(90deg,rgba(6,15,30,.85) 0%,rgba(6,15,30,.2) 70%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
 .hero-copy,.console{min-width:0}
-@media (min-width:1000px){.hero{padding:132px 0 80px}.hero .wrap{grid-template-columns:minmax(0,1fr) 470px;gap:56px}}
+@media (min-width:1100px){.hero{padding:132px 0 80px}.hero .wrap{grid-template-columns:minmax(0,1fr) 470px;gap:56px}}
 .hero-copy{padding-top:8px}
 .kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:.02em}
 .kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
@@ -116,7 +134,7 @@ html[lang="mr"] .facts b{font-weight:400}
 .hero-cta svg{width:18px;height:18px}
 @media (max-width:899px){.hero-cta{display:none}.facts{margin-top:26px}}
 @media (max-width:420px){.c-head{flex-direction:column;align-items:flex-start;gap:2px}}
-@media (min-width:1000px){.hero-copy{position:sticky;top:120px;padding-top:24px}}
+@media (min-width:1100px){.hero-copy{position:sticky;top:120px;padding-top:24px}}
 
 /* ---------- booking console ---------- */
 .console{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-lg);box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.35);scroll-margin-top:90px}
@@ -354,7 +372,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 .mbar a svg{width:18px;height:18px}
 .mbar a.wa{background:#1f9d55;border-color:#1f9d55}
 .mbar a.bk{background:var(--gold);color:var(--n950);border-color:var(--gold)}
-@media (min-width:900px){.mbar{display:none}}
+@media (min-width:1100px){.mbar{display:none}}
 
 /* the one orchestrated load moment */
 @media (prefers-reduced-motion:no-preference){
