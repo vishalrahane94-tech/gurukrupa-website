@@ -70,8 +70,8 @@ a{color:inherit;text-decoration:none}
 /* ---------- header ---------- */
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s, box-shadow .3s}
 .hdr.solid{background:rgba(6,15,30,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(212,175,55,.25)}
-.hdr .wrap{display:flex;align-items:center;gap:24px;height:76px}
-.brand img{height:40px;width:auto}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:92px}
+.brand{display:flex;align-items:center;flex:none}.brand img{height:62px;width:auto;max-width:min(255px,48vw);object-fit:contain}
 .nav{display:none;gap:22px;margin-left:auto}
 .nav a{color:#d5dbe6;font-size:14px;font-weight:500;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:var(--gold2);border-color:var(--gold)}
@@ -85,34 +85,26 @@ a{color:inherit;text-decoration:none}
 .call-btn svg{width:16px;height:16px}
 @media (min-width:1100px){.nav{display:flex}.call-btn{display:inline-flex}}
 @media (min-width:700px) and (max-width:1099px){.call-btn{display:inline-flex}}
-/* Keep the phone number visible in the mobile header as well. */
+
+
 @media (max-width:699px){
-  .hdr .wrap{height:68px;padding-left:14px;padding-right:14px;gap:8px}
-  .brand img{height:36px;width:auto;max-width:clamp(105px,32vw,140px)}
-  .hdr-actions{gap:6px}
-  .lang button{font-size:12px;padding:6px 8px}
+  .hdr .wrap{height:82px;gap:10px;padding-left:14px;padding-right:14px}
+  .brand img{height:54px;max-width:47vw}
+  .hdr-actions{gap:7px}
+  .lang button{padding:7px 9px;font-size:12px}
   .lang button[data-l="mr"]{font-size:13px}
-  .call-btn{display:inline-flex;padding:8px 9px;font-size:11px;gap:5px;white-space:nowrap}
-  .call-btn svg{width:13px;height:13px}
-}
-@media (max-width:370px){
-  .hdr .wrap{padding-left:10px;padding-right:10px;gap:5px}
-  .brand img{max-width:108px;height:auto}
-  .hdr-actions{gap:4px}
-  .lang button{padding:6px 6px;font-size:11px}
-  .lang button[data-l="mr"]{font-size:12px}
-  .call-btn{padding:7px 7px;font-size:10px}
+  .hero{padding-top:112px}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;background:var(--n950);color:#fff;padding:110px 0 56px;overflow:hidden}
+.hero{position:relative;background:var(--n950);color:#fff;padding:126px 0 56px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:url("hero-innova.jpg") center 65%/cover no-repeat}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(6,15,30,.72) 0%,rgba(6,15,30,.55) 35%,rgba(6,15,30,.92) 78%,var(--n950) 100%),
   linear-gradient(90deg,rgba(6,15,30,.85) 0%,rgba(6,15,30,.2) 70%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
 .hero-copy,.console{min-width:0}
-@media (min-width:1100px){.hero{padding:132px 0 80px}.hero .wrap{grid-template-columns:minmax(0,1fr) 470px;gap:56px}}
+@media (min-width:1000px){.hero{padding:148px 0 80px}.hero .wrap{grid-template-columns:minmax(0,1fr) 470px;gap:56px}}
 .hero-copy{padding-top:8px}
 .kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-size:14px;font-weight:600;letter-spacing:.02em}
 .kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
@@ -134,7 +126,7 @@ html[lang="mr"] .facts b{font-weight:400}
 .hero-cta svg{width:18px;height:18px}
 @media (max-width:899px){.hero-cta{display:none}.facts{margin-top:26px}}
 @media (max-width:420px){.c-head{flex-direction:column;align-items:flex-start;gap:2px}}
-@media (min-width:1100px){.hero-copy{position:sticky;top:120px;padding-top:24px}}
+@media (min-width:1000px){.hero-copy{position:sticky;top:120px;padding-top:24px}}
 
 /* ---------- booking console ---------- */
 .console{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-lg);box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.35);scroll-margin-top:90px}
@@ -372,7 +364,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 .mbar a svg{width:18px;height:18px}
 .mbar a.wa{background:#1f9d55;border-color:#1f9d55}
 .mbar a.bk{background:var(--gold);color:var(--n950);border-color:var(--gold)}
-@media (min-width:1100px){.mbar{display:none}}
+@media (min-width:900px){.mbar{display:none}}
 
 /* the one orchestrated load moment */
 @media (prefers-reduced-motion:no-preference){
@@ -385,6 +377,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:699px){.hero{padding-top:112px}}
 </style>
 </head>
 <body>
@@ -413,7 +406,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Gurukrupa Tours and Travels, home"><img src="logo.png" alt="Gurukrupa Tours and Travels" width="152" height="40"></a>
+    <a class="brand" href="#top" aria-label="Gurukrupa Tours and Travels, home"><img src="logo.png" alt="Gurukrupa Tours and Travels" width="255" height="80"></a>
     <nav class="nav" aria-label="Main">
       <a href="#sharing" data-t="nav_sharing">Sharing</a>
       <a href="#oneway" data-t="nav_oneway">One way</a>
@@ -428,7 +421,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
         <button type="button" data-l="en" aria-pressed="true">EN</button>
         <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
       </div>
-      <a class="call-btn" href="tel:+919890896040"><svg><use href="#i-phone"/></svg><span>98908 96040</span></a>
+      <a class="call-btn" href="tel:+919890896040"><svg><use href="#i-phone"/></svg><span>+91 98908 96040</span></a>
     </div>
   </div>
 </header>
@@ -679,7 +672,6 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
         <h4 data-t="ft_contact">Call or WhatsApp</h4>
         <ul>
           <li><a class="big" href="tel:+919890896040">+91 98908 96040</a></li>
-          <li><a href="tel:+917498502915">+91 74985 02915</a></li>
           <li><a href="https://wa.me/919890896040" target="_blank" rel="noopener" data-t="ft_wa">Message us on WhatsApp</a></li>
         </ul>
       </div>
