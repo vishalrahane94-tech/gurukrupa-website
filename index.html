@@ -83,6 +83,11 @@ a{color:inherit;text-decoration:none}
 .lang button[data-l="mr"]{font-family:"Mukta",sans-serif;font-size:14px}
 .call-btn{display:none;align-items:center;gap:8px;background:var(--gold);color:var(--n950);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
 .call-btn svg{width:16px;height:16px}
+.hdr-contact-stack{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.app-download{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#f3d36b,#d4af37);color:var(--n950);font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(212,175,55,.22)}
+.app-download svg{width:15px;height:15px;flex:none}
+.app-download:hover{filter:brightness(1.07)}
+.facts .customer-proof{display:block;color:var(--gold2);font-weight:800;font-size:15px;line-height:1.35;margin-top:5px}
 @media (min-width:1100px){.nav{display:flex}.call-btn{display:inline-flex}}
 @media (min-width:700px) and (max-width:1099px){.call-btn{display:inline-flex}}
 
@@ -90,10 +95,12 @@ a{color:inherit;text-decoration:none}
 @media (max-width:699px){
   .hdr .wrap{height:auto;min-height:82px;gap:8px;padding:9px 14px 10px;flex-wrap:wrap}
   .brand img{height:54px;max-width:48vw}
-  .hdr-actions{flex:1 1 100%;width:100%;margin-left:0;justify-content:space-between;gap:8px}
+  .hdr-actions{flex:1 1 100%;width:100%;margin-left:0;justify-content:space-between;align-items:center;gap:10px}
+  .hdr-contact-stack{flex:1;min-width:0}
   .lang button{padding:7px 9px;font-size:12px}
   .lang button[data-l="mr"]{font-size:13px}
-  .call-btn{display:inline-flex;flex:1;justify-content:center;font-size:12px;padding:8px 10px;white-space:nowrap}
+  .call-btn{display:inline-flex;width:100%;justify-content:center;font-size:13px;padding:8px 10px;white-space:nowrap}
+  .app-download{width:100%;font-size:12px;padding:6px 10px}
   .call-btn svg{width:14px;height:14px}
   .hero{padding-top:145px}
 }
@@ -423,7 +430,13 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
         <button type="button" data-l="en" aria-pressed="true">EN</button>
         <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
       </div>
-      <a class="call-btn" href="tel:+919890896040"><svg><use href="#i-phone"/></svg><span>+91 98908 96040</span></a>
+      <div class="hdr-contact-stack">
+        <a class="app-download" href="https://play.google.com/store/apps/details?id=io.github.vishalrahane94_tech.twa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+          <span>Download App</span>
+        </a>
+        <a class="call-btn" href="tel:+919890896040"><svg><use href="#i-phone"/></svg><span>+91 98908 96040</span></a>
+      </div>
     </div>
   </div>
 </header>
@@ -437,7 +450,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
         <h1><span class="l" data-t="hero_h1a">Your journey,</span><span class="l" data-t="hero_h1b">in trusted hands.</span></h1>
         <p class="hero-sub" data-t="hero_sub">Nashik ⇄ Pune sharing cabs, toll-included one-way taxis, airport drops, Nashik Darshan and tour packages. Our own cars, our own experienced drivers.</p>
         <div class="facts">
-          <div><b data-t="f1b">2 generations</b><span data-t="f1s">50,000+ happy customers</span></div>
+          <div><b data-t="f1b">2 generations</b><span class="customer-proof" data-t="f1s">50,000+ happy customers</span></div>
           <div><b data-t="f2b">10+ years</b><span data-t="f2s">driver experience</span></div>
           <div><b data-t="f3b">₹550</b><span data-t="f3s">a sharing seat</span></div>
           <div><b data-t="f4b">Toll included</b><span data-t="f4s">on one-way fares</span></div>
