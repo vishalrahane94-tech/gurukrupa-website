@@ -402,7 +402,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
   position:relative !important;
   inset:auto !important;
   width:100%;
-  background:linear-gradient(90deg,rgba(6,15,30,.58),rgba(8,24,43,.48)),url("hero-innova.jpg") center top/cover fixed no-repeat !important;
+  background:linear-gradient(90deg,rgba(6,15,30,.30),rgba(8,24,43,.24)),url("hero-innova.jpg") center top/cover fixed no-repeat !important;
   box-shadow:none !important;
   border:0 !important;
   backdrop-filter:none !important;
@@ -417,7 +417,8 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
   .hdr .wrap{min-height:116px;padding-top:9px;padding-bottom:9px;}
   .hdr-left{gap:4px}
   .brand img{max-height:54px}
-  .hdr-left .lang{margin-left:88px;align-self:flex-start}
+  /* Center the language switch below the Gurukrupa wordmark, not below the round logo mark. */
+  .hdr-left .lang{margin-left:104px;align-self:flex-start}
   .hero{padding-top:22px}
 }
 @media (min-width:700px) and (max-width:1099px){
@@ -489,7 +490,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
         <h1><span class="l" data-t="hero_h1a">Your journey,</span><span class="l" data-t="hero_h1b">in trusted hands.</span></h1>
         <p class="hero-sub" data-t="hero_sub">Nashik ⇄ Pune sharing cabs, toll-included one-way taxis, airport drops, Nashik Darshan and tour packages. Our own cars, our own experienced drivers.</p>
         <div class="facts">
-          <div><b class="customer-proof" data-t="f1s">50,000+ happy customers</b><span data-t="f1b">2 generations</span></div>
+          <div><b class="customer-proof" data-t="f1s">50,000+ happy customers</b></div>
           <div><b data-t="f2b">10+ years</b><span data-t="f2s">driver experience</span></div>
           <div><b data-t="f3b">₹550</b><span data-t="f3s">a sharing seat</span></div>
           <div><b data-t="f4b">Toll included</b><span data-t="f4s">on one-way fares</span></div>
@@ -720,7 +721,7 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
     <div class="foot-grid">
       <div>
         <img src="logo-horizontal.png" alt="Gurukrupa Tours and Travels" loading="lazy">
-        <p data-t="ft_about">A family-run travel service from Nashik, serving travellers for two generations.</p>
+        <p data-t="ft_about">A family-run travel service from Nashik, built on trusted local experience.</p>
       </div>
       <div>
         <h4 data-t="ft_contact">Call or WhatsApp</h4>
@@ -826,7 +827,7 @@ const PACKAGES = [
   {n:["Pune → Saptashrungi Vani","पुणे → सप्तशृंगी वणी"], t:["Devi darshan, return · billed per km","देवी दर्शन, रिटर्न · प्रति किमी दर"], perkm:true, km:540}
 ];
 const BUSES = [["17-seater mini bus","१७ सीटर मिनी बस"],["20–24 seater bus","२०–२४ सीटर बस"],["27-seater bus","२७ सीटर बस"],["32-seater bus","३२ सीटर बस"],["35-seater bus","३५ सीटर बस"],["40-seater bus","४० सीटर बस"],["45-seater luxury bus","४५ सीटर लक्झरी बस"],["50-seater coach","५० सीटर मोठी बस"]];
-const WHY = [["i-wheel",["Drivers with 10+ years on these roads","१०+ वर्षांचा अनुभव असलेले ड्रायव्हर्स"]],["i-map",["They know every route and halt","रस्त्याची संपूर्ण माहिती"]],["i-spark",["Clean, upgraded AC cars","स्वच्छ व अपग्रेड AC वाहने"]],["i-clock",["At your pickup 10 minutes early","१० मिनिटे आधी हजर"]],["i-gps",["Every car GPS tracked","प्रत्येक गाडीला GPS ट्रॅकिंग"]],["i-woman",["Ladies special sharing cabs","महिला स्पेशल शेअरिंग कॅब"]],["i-box",["Fast parcel delivery","जलद पार्सल सुविधा"]],["i-family",["Serving for two generations","गेली दोन पिढ्या सेवेत"]]];
+const WHY = [["i-wheel",["Drivers with 10+ years on these roads","१०+ वर्षांचा अनुभव असलेले ड्रायव्हर्स"]],["i-map",["They know every route and halt","रस्त्याची संपूर्ण माहिती"]],["i-spark",["Clean, upgraded AC cars","स्वच्छ व अपग्रेड AC वाहने"]],["i-clock",["At your pickup 10 minutes early","१० मिनिटे आधी हजर"]],["i-gps",["Every car GPS tracked","प्रत्येक गाडीला GPS ट्रॅकिंग"]],["i-woman",["Ladies special sharing cabs","महिला स्पेशल शेअरिंग कॅब"]],["i-box",["Fast parcel delivery","जलद पार्सल सुविधा"]],["i-family",["Trusted local travel experience","विश्वासार्ह स्थानिक प्रवास अनुभव"]]];
 
 const TABS = [
   ["sharing","i-seat",["Sharing","शेअरिंग"]],["oneway","i-arrow",["One way","वन-वे"]],["airport","i-plane",["Airport","एअरपोर्ट"]],
@@ -848,7 +849,7 @@ const T = {
  hero_kicker:["Nashik’s family-run travel service","नाशिकची कौटुंबिक ट्रॅव्हल्स सेवा"],
  hero_h1a:["Your journey,","तुमचा प्रवास,"], hero_h1b:["in trusted hands.","विश्वासू हातात."],
  hero_sub:["Nashik ⇄ Pune sharing cabs, toll-included one-way taxis, airport drops, Nashik Darshan and tour packages. Our own cars, our own experienced drivers.","नाशिक ⇄ पुणे शेअरिंग कॅब, टोलसह वन-वे टॅक्सी, एअरपोर्ट ड्रॉप, नाशिक दर्शन आणि टूर पॅकेजेस. स्वतःच्या गाड्या, स्वतःचे अनुभवी ड्रायव्हर्स."],
- f1b:["2 generations","दोन पिढ्या"], f1s:["50,000+ happy customers","५०,०००+ आनंदी ग्राहक"], f2b:["10+ years","१०+ वर्षे"], f2s:["driver experience","ड्रायव्हर्सचा अनुभव"],
+ f1s:["50,000+ happy customers","५०,०००+ आनंदी ग्राहक"], f2b:["10+ years","१०+ वर्षे"], f2s:["driver experience","ड्रायव्हर्सचा अनुभव"],
  f3b:["₹550","₹550"], f3s:["a sharing seat","प्रति शेअरिंग सीट"], f4b:["Toll included","टोलसह भाडे"], f4s:["on one-way fares","सर्व वन-वे ट्रिप्सवर"],
  c_title:["Book your ride","तुमची राईड बुक करा"], c_badge:["Confirmed on WhatsApp","व्हॉट्सॲपवर कन्फर्मेशन"],
  dir_np:["Nashik → Pune","नाशिक → पुणे"], dir_pn:["Pune → Nashik","पुणे → नाशिक"],
@@ -886,7 +887,7 @@ const T = {
  bs_h:["Buses for weddings, yatras and trips","लग्न, यात्रा आणि सहलींसाठी बसेस"], bs_p:["From a 17-seater mini bus to a 50-seater coach. Tell us the route and dates and we will send you a quote.","१७ सीटर मिनी बसपासून ५० सीटर मोठ्या बसपर्यंत. रूट आणि तारखा सांगा, आम्ही कोटेशन पाठवू."],
  bs_cta:["Ask for a bus quote","बसचे कोटेशन मागवा"],
  why_h:["Why families choose Gurukrupa","कुटुंबे गुरुकृपाच का निवडतात"],
- ft_about:["A family-run travel service from Nashik, serving travellers for two generations.","नाशिकची कौटुंबिक ट्रॅव्हल्स सेवा, गेली दोन पिढ्या प्रवाशांच्या सेवेत."],
+ ft_about:["A family-run travel service from Nashik, built on trusted local experience.","नाशिकची कौटुंबिक ट्रॅव्हल्स सेवा, विश्वासार्ह अनुभवासह प्रवाशांच्या सेवेत."],
  ft_contact:["Call or WhatsApp","कॉल किंवा व्हॉट्सॲप"], ft_wa:["Message us on WhatsApp","व्हॉट्सॲपवर मेसेज करा"], ft_office:["Office","ऑफिस"],
  ft_addr:["B-2, Sheetal Residency, Phule Nagar, Palase, Nashik, Maharashtra","बी-२, शीतल रेसिडेन्सी, फुले नगर, पळसे, नाशिक, महाराष्ट्र"],
  ft_map:["Open in Google Maps","गुगल मॅपवर पहा"], ft_cities:["Nashik · Pune · Mumbai · Shirdi · Sambhajinagar","नाशिक · पुणे · मुंबई · शिर्डी · संभाजीनगर"],
