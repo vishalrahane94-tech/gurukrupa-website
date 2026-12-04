@@ -425,6 +425,125 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
   .hero{padding-top:28px}
 }
 
+
+/* FINAL MOBILE HEADER FIX — seamless background, visible language toggle below wordmark */
+@media (max-width:699px){
+  .hdr,
+  .hdr.solid{
+    position:relative !important;
+    background:
+      linear-gradient(180deg,rgba(6,15,30,.72) 0%,rgba(6,15,30,.55) 35%,rgba(6,15,30,.92) 78%,#060f1e 100%),
+      linear-gradient(90deg,rgba(6,15,30,.85) 0%,rgba(6,15,30,.20) 70%),
+      url("hero-innova.jpg") center top/cover fixed no-repeat !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  .hdr .wrap{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,205px) !important;
+    align-items:center !important;
+    column-gap:10px !important;
+    min-height:126px !important;
+    padding:10px 14px 9px !important;
+  }
+  .hdr-left{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    justify-content:center !important;
+    gap:5px !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  .hdr-left .brand{
+    display:block !important;
+    width:100% !important;
+    max-width:255px !important;
+    flex:none !important;
+  }
+  .hdr-left .brand img{
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    max-width:255px !important;
+    max-height:none !important;
+    object-fit:contain !important;
+  }
+  .hdr-left .lang{
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:static !important;
+    align-self:flex-start !important;
+    margin:0 0 0 88px !important;
+    padding:2px !important;
+    border:1px solid rgba(212,175,55,.62) !important;
+    border-radius:999px !important;
+    background:rgba(6,15,30,.22) !important;
+    box-shadow:none !important;
+    z-index:2 !important;
+  }
+  .hdr-left .lang button{
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:5px 10px !important;
+    font-size:11px !important;
+    line-height:1.15 !important;
+    white-space:nowrap !important;
+  }
+  .hdr-left .lang button[data-l="mr"]{font-size:12px !important}
+  .hdr-actions{
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    justify-content:flex-end !important;
+    align-items:center !important;
+  }
+  .hdr-contact-stack{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    width:100% !important;
+    max-width:205px !important;
+    gap:6px !important;
+  }
+  .app-download,
+  .call-btn{
+    display:flex !important;
+    width:100% !important;
+    min-height:39px !important;
+    max-width:205px !important;
+    justify-content:center !important;
+    align-items:center !important;
+    padding:6px 9px !important;
+    font-size:11px !important;
+    line-height:1.2 !important;
+    gap:6px !important;
+    white-space:nowrap !important;
+    box-shadow:none !important;
+  }
+  .app-download svg,
+  .call-btn svg{width:13px !important;height:13px !important;flex:none !important}
+  .hero{padding-top:22px !important}
+  .hero-bg{
+    background-image:url("hero-innova.jpg") !important;
+    background-position:center top !important;
+    background-size:cover !important;
+    background-attachment:fixed !important;
+  }
+}
+@media (max-width:380px){
+  .hdr .wrap{grid-template-columns:minmax(0,1fr) minmax(0,174px) !important;column-gap:7px !important;padding-left:10px !important;padding-right:10px !important}
+  .hdr-left .brand{max-width:190px !important}
+  .hdr-left .brand img{max-width:190px !important}
+  .hdr-left .lang{margin-left:66px !important}
+  .hdr-contact-stack,.app-download,.call-btn{max-width:174px !important}
+  .app-download,.call-btn{font-size:10px !important;padding-left:6px !important;padding-right:6px !important}
+}
+/* Keep the page at its current position when switching language. */
+
 </style>
 </head>
 <body>
@@ -1126,7 +1245,10 @@ function applyLang(l){
   renderTabs(); renderSharing(); renderOneway(); renderAirport(); renderPerkm(); renderDarshan(); renderPackages(); renderBuses(); renderPage();
   setTab(S.tab);
   try{ localStorage.setItem("gk_lang", L?"mr":"en"); }catch(e){}
-  requestAnimationFrame(() => window.scrollTo({top:savedScrollY, left:0, behavior:"instant"}));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    window.scrollTo(0, savedScrollY);
+    setTimeout(() => window.scrollTo(0, savedScrollY), 80);
+  }));
 }
 
 /* ---------------- events ---------------- */
