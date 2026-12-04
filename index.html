@@ -395,6 +395,28 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Final seamless hero/header alignment */
+.hdr,
+.hdr.solid{
+  position:absolute !important;
+  top:0; left:0; right:0; width:100%;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  backdrop-filter:none !important;
+}
+/* The hero image is now the single continuous background behind the header too. */
+.hero{padding-top:150px}
+.hdr-left .lang{margin-left:92px}
+@media (max-width:699px){
+  .hero{padding-top:230px}
+  .hdr-left .lang{margin-left:88px;align-self:flex-start}
+}
+@media (min-width:700px) and (max-width:1099px){
+  .hero{padding-top:165px}
+}
+
 </style>
 </head>
 <body>
