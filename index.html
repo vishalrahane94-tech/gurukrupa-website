@@ -68,13 +68,14 @@ a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- header ---------- */
- .hdr{position:relative;z-index:50;background:linear-gradient(90deg,rgba(6,15,30,.94),rgba(8,24,43,.90)),url("hero-innova.jpg") center 34%/cover no-repeat;transition:background .3s, box-shadow .3s}
-.hdr.solid{background:linear-gradient(90deg,rgba(6,15,30,.97),rgba(8,24,43,.95)),url("hero-innova.jpg") center 34%/cover no-repeat;backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(212,175,55,.25)}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:92px}
+ .hdr{position:relative;z-index:50;background:linear-gradient(90deg,rgba(6,15,30,.58),rgba(8,24,43,.48)),url("hero-innova.jpg") center top/cover fixed no-repeat;transition:background .3s, box-shadow .3s}
+.hdr.solid{background:linear-gradient(90deg,rgba(6,15,30,.62),rgba(8,24,43,.52)),url("hero-innova.jpg") center top/cover fixed no-repeat;backdrop-filter:none;box-shadow:none}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:112px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;flex:none}.brand img{height:62px;width:auto;max-width:min(255px,48vw);object-fit:contain}
 .nav{display:none;gap:22px;margin-left:auto}
 .nav a{color:#d5dbe6;font-size:14px;font-weight:500;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a:hover{color:var(--gold2);border-color:var(--gold)}
+.hdr-left{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;flex:0 1 auto;min-width:0}
 .hdr-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 .nav + .hdr-actions{margin-left:18px}
 .lang{display:flex;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:3px}
@@ -83,7 +84,7 @@ a{color:inherit;text-decoration:none}
 .lang button[data-l="mr"]{font-family:"Mukta",sans-serif;font-size:14px}
 .call-btn{display:none;align-items:center;gap:8px;background:var(--gold);color:var(--n950);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
 .call-btn svg{width:16px;height:16px}
-.hdr-contact-stack{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.hdr-contact-stack{display:flex;flex-direction:column;align-items:stretch;gap:5px}
 .app-download{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#f3d36b,#d4af37);color:var(--n950);font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(212,175,55,.22)}
 .app-download svg{width:15px;height:15px;flex:none}
 .app-download:hover{filter:brightness(1.07)}
@@ -94,16 +95,17 @@ a{color:inherit;text-decoration:none}
 
 @media (max-width:699px){
   /* Keep the logo on the left and all quick actions in the marked top-right area. */
-  .hdr .wrap{height:auto;min-height:112px;gap:8px;padding:10px 14px;flex-wrap:nowrap;align-items:center}
-  .brand{flex:0 1 44%;min-width:0}
+  .hdr .wrap{height:auto;min-height:118px;gap:10px;padding:12px 14px;flex-wrap:nowrap;align-items:center}
+  .hdr-left{flex:1 1 48%;min-width:0;gap:7px}
+  .brand{flex:0 1 auto;min-width:0}
   .brand img{height:auto;width:100%;max-width:100%;max-height:58px;object-fit:contain}
-  .hdr-actions{flex:1 1 56%;width:auto;min-width:0;margin-left:auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:5px}
-  .hdr-contact-stack{order:1;flex:0 1 auto;min-width:0;width:auto;align-items:flex-end;gap:4px}
-  .app-download{width:auto;min-width:132px;max-width:160px;font-size:10px;padding:5px 9px;gap:4px}
+  .hdr-actions{flex:0 1 48%;width:auto;min-width:0;margin-left:auto;display:flex;justify-content:flex-end;align-items:flex-end;gap:0}
+  .hdr-contact-stack{flex:0 1 auto;min-width:0;width:auto;align-items:flex-end;gap:5px}
+  .app-download{width:auto;min-width:0;max-width:100%;font-size:10px;padding:5px 10px;gap:4px}
   .app-download svg{width:12px;height:12px}
-  .call-btn{display:inline-flex;width:auto;min-width:132px;max-width:160px;justify-content:center;font-size:10px;padding:6px 8px;white-space:nowrap;gap:4px}
+  .call-btn{display:inline-flex;width:auto;min-width:0;max-width:100%;justify-content:center;font-size:10px;padding:6px 10px;white-space:nowrap;gap:4px}
   .call-btn svg{width:12px;height:12px}
-  .lang{order:2;align-self:flex-end;padding:2px}
+  .hdr-left .lang{align-self:flex-start;padding:2px}
   .lang button{padding:5px 9px;font-size:11px}
   .lang button[data-l="mr"]{font-size:12px}
   .hero{padding-top:24px}
@@ -111,7 +113,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--n950);color:#fff;padding:34px 0 56px;overflow:hidden}
-.hero-bg{position:absolute;inset:0 0 auto;height:100%;background:url("hero-innova.jpg") center 65%/cover no-repeat}
+.hero-bg{position:absolute;inset:0 0 auto;height:100%;background:url("hero-innova.jpg") center top/cover fixed no-repeat}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(6,15,30,.72) 0%,rgba(6,15,30,.55) 35%,rgba(6,15,30,.92) 78%,var(--n950) 100%),
   linear-gradient(90deg,rgba(6,15,30,.85) 0%,rgba(6,15,30,.2) 70%)}
@@ -421,7 +423,13 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Gurukrupa Tours and Travels, home"><img src="logo.png" alt="Gurukrupa Tours and Travels" width="255" height="80"></a>
+    <div class="hdr-left">
+      <a class="brand" href="#top" aria-label="Gurukrupa Tours and Travels, home"><img src="logo.png" alt="Gurukrupa Tours and Travels" width="255" height="80"></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="true">EN</button>
+        <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
+      </div>
+    </div>
     <nav class="nav" aria-label="Main">
       <a href="#sharing" data-t="nav_sharing">Sharing</a>
       <a href="#oneway" data-t="nav_oneway">One way</a>
@@ -432,10 +440,6 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
       <a href="#buses" data-t="nav_buses">Buses</a>
     </nav>
     <div class="hdr-actions">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-l="en" aria-pressed="true">EN</button>
-        <button type="button" data-l="mr" aria-pressed="false">मराठी</button>
-      </div>
       <div class="hdr-contact-stack">
         <a class="app-download" href="https://play.google.com/store/apps/details?id=io.github.vishalrahane94_tech.twa" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
