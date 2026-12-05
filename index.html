@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gurukrupa Tours and Travels, Nashik | Sharing Cabs, One-Way Taxi, Airport Drop</title>
 <meta name="description" content="Nashik ⇄ Pune sharing cab from ₹550 a seat, toll-included one-way taxis, Ozar, Shirdi, Pune and Mumbai airport drops, Nashik Darshan, Shirdi and Vani packages, and buses. Book on WhatsApp.">
-<meta name="copyright" content="© 2026 Gurukrupa Tours and Travels, Nashik. All rights reserved. / सर्व हक्क राखीव.">
 <link rel="canonical" href="https://gurukrupatravelsnashik.in/">
 <meta name="theme-color" content="#060f1e">
 <link rel="icon" type="image/png" href="logo.png">
@@ -61,40 +60,13 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;max-wi
 body{font-family:var(--body);color:var(--ink);background:var(--n950);line-height:1.6;font-size:16px;overflow-x:clip;max-width:100%;width:100%}
 main,section,header,footer{max-width:100%}
 html[lang="mr"] body{font-size:17px}
-img{max-width:100%;display:block;-webkit-user-drag:none;user-drag:none}
+img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
 button{cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px;width:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* Copyright & anti-copy protection rules */
-body.gk-protected{
-  -webkit-user-select:none;
-  -moz-user-select:none;
-  -ms-user-select:none;
-  user-select:none;
-  -webkit-touch-callout:none;
-}
-body.gk-protected input,
-body.gk-protected textarea,
-body.gk-protected select{
-  -webkit-user-select:text;
-  -moz-user-select:text;
-  -ms-user-select:text;
-  user-select:text;
-}
-.copy-notice-bar{
-  background:rgba(212,175,55,0.1);
-  border:1px solid rgba(212,175,55,0.35);
-  border-radius:12px;
-  padding:10px 14px;
-  margin-top:16px;
-  font-size:12.5px;
-  color:#e6c665;
-  line-height:1.45;
-}
 
 /* ---------- TOP BANNER AREA (PHOTO ONLY UP TO HAPPY CUSTOMERS BOX) ---------- */
 .top-hero-zone{
@@ -461,7 +433,7 @@ html[lang="mr"] .hint{font-size:14px}
 .seat::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;background:#dfe5ee}
 .seat b{font-size:13px;font-weight:700}
 .seat small{font-size:11px;color:var(--slate)}
-.seat:hover{border-color:var(--n900)}
+.seat:hover{border-color:var(--n950)}
 .seat:active{transform:scale(.96)}
 .seat[aria-pressed="true"]{background:var(--n950);border-color:var(--n950);color:#fff}
 .seat[aria-pressed="true"] small{color:#fff}
@@ -661,7 +633,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="gk-protected">
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-seat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v8H5V6a2 2 0 0 1 2-2z"/><path d="M4 14h16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M7 19v2M17 19v2"/></symbol>
@@ -741,9 +713,6 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="hero-cta">
             <a class="wa" href="https://wa.me/919890896040" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-t="cta_wa">WhatsApp us</span></a>
             <a href="tel:+919890896040"><svg><use href="#i-phone"/></svg><span>+91 98908 96040</span></a>
-          </div>
-          <div class="copy-notice-bar" data-t="cp_rule">
-            Copyright © 2026 Gurukrupa Tours and Travels. Copying text, images, logos or code without written permission is strictly prohibited.
           </div>
         </div>
 
@@ -1015,7 +984,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
       </div>
     </div>
     <div class="copy">
-      <span data-t="ft_copy">© 2026 Gurukrupa Tours and Travels, Nashik · All rights reserved</span>
+      <span>© <span id="yr">2026</span> Gurukrupa Tours and Travels, Nashik</span>
       <span data-t="ft_cities">Nashik · Pune · Mumbai · Shirdi · Sambhajinagar</span>
     </div>
   </div>
@@ -1032,37 +1001,6 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
 "use strict";
 const WA = "919890896040";
 const APP_PKG = "io.github.vishalrahane94_tech.twa";
-
-/* ---------------- Copyright & Anti-Copy Protection ---------------- */
-document.addEventListener("contextmenu", e => {
-  e.preventDefault();
-}, { capture: true });
-
-document.addEventListener("copy", e => {
-  const active = document.activeElement;
-  if(active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) return;
-  e.preventDefault();
-}, { capture: true });
-
-document.addEventListener("cut", e => {
-  const active = document.activeElement;
-  if(active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) return;
-  e.preventDefault();
-}, { capture: true });
-
-document.addEventListener("dragstart", e => {
-  if(e.target && e.target.tagName === "IMG") e.preventDefault();
-}, { capture: true });
-
-document.addEventListener("keydown", e => {
-  const k = (e.key || "").toLowerCase();
-  const active = document.activeElement;
-  const isField = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT");
-  if(e.key === "F12") { e.preventDefault(); return; }
-  if((e.ctrlKey || e.metaKey) && e.shiftKey && ["i","j","c","k"].includes(k)) { e.preventDefault(); return; }
-  if((e.ctrlKey || e.metaKey) && ["u","s","p"].includes(k)) { e.preventDefault(); return; }
-  if(!isField && (e.ctrlKey || e.metaKey) && k === "a") { e.preventDefault(); return; }
-}, { capture: true });
 
 /* ---------------- Firebase Owner Dashboard Sync Config ---------------- */
 const OWNER_DASHBOARD_SYNC = {
@@ -1182,7 +1120,6 @@ const T = {
  hero_sub:["Nashik ⇄ Pune sharing cabs, toll-included one-way taxis, airport drops, Nashik Darshan and tour packages. Our own cars, our own experienced drivers.","नाशिक ⇄ पुणे शेअरिंग कॅब, टोलसह वन-वे टॅक्सी, एअरपोर्ट ड्रॉप, नाशिक दर्शन आणि टूर पॅकेजेस. स्वतःच्या गाड्या, स्वतःचे अनुभवी ड्रायव्हर्स."],
  f1s:["50,000+ happy customers","५०,०००+ आनंदी ग्राहक"], f2b:["10+ years","१०+ वर्षे"], f2s:["driver experience","ड्रायव्हर्सचा अनुभव"],
  f3b:["₹550","₹550"], f3s:["a sharing seat","प्रति शेअरिंग सीट"], f4b:["Toll included","टोलसह भाडे"], f4s:["on one-way fares","सर्व वन-वे ट्रिप्सवर"],
- cp_rule:["Copyright © 2026 Gurukrupa Tours and Travels. Copying text, images, logos or code without written permission is strictly prohibited.","कॉपीराईट © २०२६ गुरुकृपा टूर्स अँड ट्रॅव्हल्स. परवानगीशिवाय मजकूर, फोटो, लोगो किंवा कोड कॉपी करणे सक्त मनाई आहे."],
  c_title:["Book your ride","तुमची राईड बुक करा"], c_badge:["Confirmed on WhatsApp","व्हॉट्सॲपवर कन्फर्मेशन"],
  dir_np:["Nashik → Pune","नाशिक → पुणे"], dir_pn:["Pune → Nashik","पुणे → नाशिक"],
  lbl_pickup:["Pickup point","पिकअप पॉईंट"], lbl_drop:["Drop point","ड्रॉप पॉईंट"], lbl_date:["Travel date","प्रवासाची तारीख"], lbl_car:["Car","गाडी"],
@@ -1226,8 +1163,7 @@ const T = {
  ft_about:["A family-run travel service from Nashik, built on trusted local experience.","नाशिकची कौटुंबिक ट्रॅव्हल्स सेवा, विश्वासार्ह अनुभवासह प्रवाशांच्या सेवेत."],
  ft_contact:["Call or WhatsApp","कॉल किंवा व्हॉट्सॲप"], ft_wa:["Message us on WhatsApp","व्हॉट्सॲपवर मेसेज करा"], ft_office:["Office","ऑफिस"],
  ft_addr:["B-2, Sheetal Residency, Phule Nagar, Palase, Nashik, Maharashtra","बी-२, शीतल रेसिडेन्सी, फुले नगर, पळसे, नाशिक, महाराष्ट्र"],
- ft_map:["Open in Google Maps","गुगल मॅपवर पहा"], ft_copy:["© 2026 Gurukrupa Tours and Travels, Nashik · All rights reserved","© २०२६ गुरुकृपा टूर्स अँड ट्रॅव्हल्स, नाशिक · सर्व हक्क राखीव"],
- ft_cities:["Nashik · Pune · Mumbai · Shirdi · Sambhajinagar","नाशिक · पुणे · मुंबई · शिर्डी · संभाजीनगर"],
+ ft_map:["Open in Google Maps","गुगल मॅपवर पहा"], ft_cities:["Nashik · Pune · Mumbai · Shirdi · Sambhajinagar","नाशिक · पुणे · मुंबई · शिर्डी · संभाजीनगर"],
  cta_wa:["WhatsApp us","व्हॉट्सॲप करा"], m_call:["Call","कॉल"], m_book:["Book a ride","राईड बुक करा"],
  e_name:["Enter your name.","तुमचे नाव लिहा."], e_phone:["Enter a 10-digit mobile number.","१० अंकी मोबाईल नंबर लिहा."], e_date:["Choose a travel date.","प्रवासाची तारीख निवडा."],
  e_past_date:["Back-dated date is not allowed! Select today or a future date.","मागील तारीख निवडता येणार नाही! आजची किंवा पुढील तारीख निवडा."],
