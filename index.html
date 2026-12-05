@@ -544,6 +544,178 @@ html[lang="mr"] .why h3{font-size:18px;font-weight:600}
 }
 /* Keep the page at its current position when switching language. */
 
+
+
+/* ===== FINAL HERO / HEADER COMPOSITION (Dec 2026) ===== */
+/* One continuous uploaded hero photograph behind both header and hero content. */
+html, body { min-height:100%; background:#060f1e !important; }
+body {
+  background-image:
+    linear-gradient(180deg,rgba(4,13,28,.48) 0%,rgba(4,13,28,.38) 42%,rgba(4,13,28,.66) 100%),
+    url("hero-innova.jpg") !important;
+  background-position:center top !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+.hdr, .hdr.solid {
+  position:relative !important;
+  inset:auto !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  backdrop-filter:none !important;
+}
+.hero {
+  background:transparent !important;
+  padding-top:20px !important;
+}
+.hero-bg { display:none !important; }
+.hero .wrap { position:relative; }
+.hero-copy { padding-top:0 !important; }
+.kicker { margin-bottom:0 !important; }
+
+/* Consistent, compact gold typography for all four fact cells. */
+.facts {
+  background:rgba(5,14,29,.34) !important;
+  border:1px solid rgba(212,175,55,.38) !important;
+  box-shadow:none !important;
+}
+.facts div {
+  background:rgba(5,14,29,.34) !important;
+  padding:16px 18px !important;
+}
+.facts b,
+.facts div:first-child>b,
+.facts span {
+  display:block !important;
+  color:#f0cf69 !important;
+  font-family:var(--body) !important;
+  font-size:16px !important;
+  font-weight:800 !important;
+  line-height:1.4 !important;
+}
+.facts span { margin-top:3px !important; }
+
+/* Mobile: logo at left, action buttons at right, language directly under wordmark. */
+@media (max-width:699px) {
+  body {
+    background-position:center top !important;
+    background-size:cover !important;
+    background-attachment:fixed !important;
+  }
+  .hdr, .hdr.solid { background:transparent !important; }
+  .hdr .wrap {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,174px) !important;
+    align-items:center !important;
+    column-gap:9px !important;
+    min-height:116px !important;
+    padding:10px 12px !important;
+  }
+  .hdr-left {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    justify-content:center !important;
+    gap:5px !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  .hdr-left .brand {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+  }
+  .hdr-left .brand img {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    height:auto !important;
+    max-height:54px !important;
+    object-fit:contain !important;
+  }
+  .hdr-left .lang {
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:static !important;
+    align-self:flex-start !important;
+    margin:0 0 0 28% !important;
+    padding:2px !important;
+    border:1px solid rgba(230,198,101,.72) !important;
+    border-radius:999px !important;
+    background:rgba(5,14,29,.18) !important;
+    box-shadow:none !important;
+  }
+  .hdr-left .lang button {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:28px !important;
+    padding:5px 10px !important;
+    font-size:11px !important;
+    font-weight:800 !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+  }
+  .hdr-left .lang button[data-l="mr"] { font-size:12px !important; }
+  .hdr-actions {
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    justify-content:flex-end !important;
+    align-items:center !important;
+  }
+  .hdr-contact-stack {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    width:100% !important;
+    max-width:174px !important;
+    gap:6px !important;
+  }
+  .app-download, .call-btn {
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:174px !important;
+    min-height:36px !important;
+    justify-content:center !important;
+    align-items:center !important;
+    padding:5px 7px !important;
+    font-size:10.5px !important;
+    font-weight:800 !important;
+    line-height:1.1 !important;
+    gap:5px !important;
+    white-space:nowrap !important;
+    box-shadow:none !important;
+  }
+  .app-download svg, .call-btn svg {
+    width:12px !important;
+    height:12px !important;
+    flex:none !important;
+  }
+  .hero { padding:20px 0 56px !important; }
+  .hero-copy { padding-top:0 !important; }
+  .hero h1 { margin-top:14px !important; }
+  .hero-sub { max-width:100% !important; }
+  .facts { margin-top:24px !important; }
+}
+@media (max-width:380px) {
+  .hdr .wrap {
+    grid-template-columns:minmax(0,1fr) minmax(0,158px) !important;
+    column-gap:7px !important;
+    padding-left:9px !important;
+    padding-right:9px !important;
+  }
+  .hdr-contact-stack, .app-download, .call-btn { max-width:158px !important; }
+  .app-download, .call-btn { font-size:9.8px !important; }
+  .facts b, .facts div:first-child>b, .facts span { font-size:14px !important; }
+}
+
 </style>
 </head>
 <body>
