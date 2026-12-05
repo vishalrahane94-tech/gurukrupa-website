@@ -716,6 +716,107 @@ body {
   .facts b, .facts div:first-child>b, .facts span { font-size:14px !important; }
 }
 
+
+
+/* ===== FINAL REQUESTED HERO IMAGE + FOUR-CELL STATISTICS ===== */
+html, body { min-height:100%; background:#060f1e !important; }
+body {
+  position:relative;
+  background:#060f1e !important;
+  isolation:isolate;
+}
+/* One uninterrupted hero photograph behind the header and hero copy only. */
+body::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 auto;
+  width:100%;
+  height:900px;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,13,28,.28) 0%,rgba(4,13,28,.24) 45%,rgba(4,13,28,.58) 82%,#060f1e 100%),
+    url("hero-innova.jpg") center top / cover no-repeat;
+}
+.hdr, .hdr.solid {
+  position:relative !important;
+  inset:auto !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+}
+.hero {
+  position:relative;
+  background:transparent !important;
+  padding-top:20px !important;
+  padding-bottom:56px !important;
+}
+.hero-bg { display:none !important; }
+.hero .wrap { position:relative; }
+.hero-copy { padding-top:0 !important; }
+
+/* Four equal statistics cells with one clear vertical and one horizontal divider. */
+.facts {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:0 !important;
+  max-width:520px !important;
+  margin-top:30px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(222,184,70,.78) !important;
+  border-radius:18px !important;
+  background:rgba(5,14,29,.76) !important;
+  box-shadow:none !important;
+}
+.facts div {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  min-height:104px !important;
+  padding:17px 18px !important;
+  background:transparent !important;
+}
+.facts div:nth-child(odd) { border-right:1px solid rgba(222,184,70,.72) !important; }
+.facts div:nth-child(-n+2) { border-bottom:1px solid rgba(222,184,70,.72) !important; }
+.facts b,
+.facts div:first-child>b,
+.facts span {
+  display:block !important;
+  margin:0 !important;
+  color:#f0cf69 !important;
+  font-family:var(--body) !important;
+  font-size:16px !important;
+  font-weight:800 !important;
+  line-height:1.4 !important;
+}
+.facts span { margin-top:3px !important; }
+
+@media (max-width:699px) {
+  body::before {
+    height:1040px;
+    background:
+      linear-gradient(180deg,rgba(4,13,28,.30) 0%,rgba(4,13,28,.22) 50%,rgba(4,13,28,.48) 82%,#060f1e 100%),
+      url("hero-innova.jpg") 66% top / auto 1040px no-repeat;
+  }
+  .hdr, .hdr.solid { background:transparent !important; }
+  .hero { padding:20px 0 52px !important; }
+  .facts { margin-top:26px !important; }
+  .facts div { min-height:98px !important; padding:14px 14px !important; }
+  .facts b,
+  .facts div:first-child>b,
+  .facts span {
+    font-size:16px !important;
+    font-weight:800 !important;
+    line-height:1.35 !important;
+  }
+}
+@media (max-width:380px) {
+  .facts div { padding:12px 11px !important; }
+  .facts b, .facts div:first-child>b, .facts span { font-size:15px !important; }
+}
+
 </style>
 </head>
 <body>
