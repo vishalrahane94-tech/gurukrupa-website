@@ -553,9 +553,9 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
 .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:22px;font-size:13px;color:#8590a3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 /* mobile action bar */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,15,30,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(212,175,55,.3);max-width:100%}
-.mbar a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 6px;font-weight:700;font-size:13.5px;color:#fff;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
-.mbar a svg{width:17px;height:17px;flex:none}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr) minmax(0,1.25fr);gap:7px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(6,15,30,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(212,175,55,.3);max-width:100%}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;padding:12px 5px;font-weight:700;font-size:12.5px;color:#fff;border:1px solid rgba(255,255,255,.18);white-space:nowrap;min-width:0}
+.mbar a svg{width:16px;height:16px;flex:none}
 .mbar a.wa{background:#1f9d55;border-color:#1f9d55}
 .mbar a.bk{background:var(--gold);color:var(--n950);border-color:var(--gold)}
 @media (min-width:900px){.mbar{display:none}}
@@ -820,7 +820,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
     <div class="wrap">
       <div class="darshan">
         <figure class="d-photo">
-          <img src="nashik-ramkund.jpg" alt="Ram Kund on the Godavari at Panchavati, Nashik" loading="lazy" width="1280" height="720">
+          <img src="Ramkund.jpg" alt="Ram Kund on the Godavari at Panchavati, Nashik" loading="lazy" width="1280" height="720">
           <figcaption data-t="ds_cap">Ram Kund, Panchavati</figcaption>
         </figure>
         <div>
@@ -958,7 +958,7 @@ const FLEET = [
   {n:"Maruti Dzire", r:12, s:["Sedan · 4 + driver","सेडान · ४ + ड्रायव्हर"], img:"Dzire.jpg"},
   {n:"Maruti Ciaz", r:13, s:["Executive sedan · 4 + driver","एक्झिक्युटिव्ह सेडान · ४ + ड्रायव्हर"], img:"ciaz.jpg"},
   {n:"Maruti Ertiga", r:15, s:["SUV · 6 + driver","एसयूव्ही · ६ + ड्रायव्हर"], img:"ertiga.jpg"},
-  {n:"Maruti XL6", r:15, s:["Premium SUV · 6 + driver","प्रीमियम एसयूव्ही · ६ + ड्रायव्हर"], img:"ertiga.jpg"},
+  {n:"Maruti XL6", r:15, s:["Premium SUV · 6 + driver","प्रीमियम एसयूव्ही · ६ + ड्रायव्हर"], img:"XL6.jpg"},
   {n:"Kia Carens", r:16, s:["Diesel SUV · 6 + driver","डिझेल एसयूव्ही · ६ + ड्रायव्हर"], img:"kia.jpg"},
   {n:"Innova Crysta", r:20, s:["Premium diesel SUV · 7 + driver","प्रीमियम डिझेल एसयूव्ही · ७ + ड्रायव्हर"], img:"crysta.jpg"},
   {n:"Force Urbania", r:35, s:["Luxury van for groups","ग्रुपसाठी लक्झरी व्हॅन"], img:"Urbania.jpg"}
