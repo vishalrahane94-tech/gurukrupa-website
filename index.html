@@ -694,7 +694,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ap-cars" style="grid-template-columns:1fr" role="group"></div></div>
           </div>
 
-          <!-- Per km (Manual From / To like Buses portal) -->
+          <!-- Per km -->
           <div class="pane" role="tabpanel" id="p-perkm" data-pane="perkm" hidden>
             <label class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><select id="km-car"></select></label>
             <div class="row two">
@@ -1070,7 +1070,10 @@ const T = {
  ft_map:["Open in Google Maps","गुगल मॅपवर पहा"], ft_cities:["Nashik · Pune · Mumbai · Shirdi · Sambhajinagar","नाशिक · पुणे · मुंबई · शिर्डी · संभाजीनगर"],
  cta_wa:["WhatsApp us","व्हॉट्सॲप करा"], m_call:["Call","कॉल"], m_book:["Book a ride","राईड बुक करा"],
  e_name:["Enter your name.","तुमचे नाव लिहा."], e_phone:["Enter a 10-digit mobile number.","१० अंकी मोबाईल नंबर लिहा."], e_date:["Choose a travel date.","प्रवासाची तारीख निवडा."],
- e_time:["Choose a time.","वेळ निवडा."], e_seat:["Choose at least one seat.","किमान एक सीट निवडा."], e_dep:["Choose a departure time.","सुटण्याची वेळ निवडा."],
+ e_past_date:["Past dates are not allowed. Choose today or a future date.","मागील तारीख घेता येणार नाही. आजची किंवा पुढील तारीख निवडा."],
+ e_time:["Choose a time.","वेळ निवडा."],
+ e_past_time:["Past time is not allowed for today. Choose a future time.","आजच्या तारखेसाठी निघून गेलेली वेळ घेता येणार नाही. पुढील वेळ निवडा."],
+ e_seat:["Choose at least one seat.","किमान एक सीट निवडा."], e_dep:["Choose a departure time.","सुटण्याची वेळ निवडा."],
  e_km:["Enter the distance in km.","अंतर किमीमध्ये लिहा."], e_route:["Enter From and To points.","कुठून आणि कुठे जायचे ते लिहा."], e_bus:["Enter where the bus starts and goes.","बस कुठून कुठे जाणार ते लिहा."],
  driver:["Driver","ड्रायव्हर"]
 };
@@ -1084,6 +1087,21 @@ const tx = a => Array.isArray(a) ? a[L] : a;
 const inr = n => "₹" + Number(n).toLocaleString("en-IN");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const nowHHMM = () => { const d = new Date(); return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
+function parse12hTo24h(str){
+  if(!str) return "";
+  const m = str.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if(!m) return "";
+  let h = +m[1]; const min = m[2]; const ap = m[3].toUpperCase();
+  if(ap === "PM" && h !== 12) h += 12;
+  if(ap === "AM" && h === 12) h = 0;
+  return String(h).padStart(2,"0") + ":" + min;
+}
+function isPastTimeForDate(dateStr, hhmmStr){
+  if(!dateStr || !hhmmStr) return false;
+  if(dateStr !== today()) return false;
+  return hhmmStr < nowHHMM();
+}
 const fmtDate = v => { if(!v) return ""; const [y,m,d] = v.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(L ? "mr-IN" : "en-IN",{day:"numeric",month:"short",year:"numeric",weekday:"short"}); };
 const fmtTime = v => { if(!v) return ""; let [h,m] = v.split(":").map(Number); const ap = h>=12 ? "PM" : "AM"; h = h%12 || 12; return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+" "+ap; };
 function chipGroup(el, items, sel, onPick){
@@ -1206,18 +1224,25 @@ function build(){
   const lab = (en,mr) => L ? mr : en;
   const f = fare();
   let svc = "";
-  const record = { type: S.tab, customerName: name, customerPhone: phone, fare: f.v, isEstimate: !!f.est };
+  let baseType = S.tab.toUpperCase();
+  const record = { type: `${baseType} (through website)`, bookingType: `${baseType} (through website)`, customerName: name, customerPhone: phone, fare: f.v, isEstimate: !!f.est };
 
   if(S.tab === "sharing"){
     const date = $("#sh-date").value, seats = seatList();
     if(!date) return fail("e_date", $("#sh-date"));
+    if(date < today()) return fail("e_past_date", $("#sh-date"));
     if(!S.time) return fail("e_dep", $("#sh-times .chip"));
+    const dep24 = parse12hTo24h(S.time);
+    if(isPastTimeForDate(date, dep24)) return fail("e_past_time", $("#sh-times .chip"));
     if(!seats.length) return fail("e_seat", $("#sh-car-map .seat:not(.driver)"));
-    svc = lab("Sharing cab","शेअरिंग कॅब") + " · " + tx(SHARING[S.dir].name);
+    svc = lab("Sharing cab","शेअरिंग कॅब") + " · " + tx(SHARING[S.dir].name) + " (through website)";
     add(lab("Date","तारीख"), fmtDate(date)); add(lab("Departure","वेळ"), S.time);
     add(lab("Car","गाडी"), tx(SHARING.cars[S.car].n));
     add(lab("Seats","सीट"), seats.map(s => `${s.c} (${inr(s.p)})`).join(", "));
     add(lab("Pickup","पिकअप"), $("#sh-pick").value); add(lab("Drop","ड्रॉप"), $("#sh-drop").value);
+    const dirLabel = SHARING[S.dir].name[0];
+    record.type = `SHARING (${dirLabel}) · through website`;
+    record.bookingType = `SHARING (${dirLabel}) · through website`;
     Object.assign(record, { date, time: S.time, car: SHARING.cars[S.car].n[0], seats: seats.map(s=>s.c), pickup: $("#sh-pick").value, drop: $("#sh-drop").value });
   } else {
     const date = $("#cm-date").value, time = $("#cm-time").value, addr = $("#cm-addr").value.trim();
@@ -1229,25 +1254,33 @@ function build(){
     if(S.tab === "packages" && PACKAGES[S.pk].perkm && !(+$("#pk-km").value > 0)) return fail("e_km", $("#pk-km"));
     if(S.tab === "buses" && (!$("#bs-from").value.trim() || !$("#bs-to").value.trim())) return fail("e_bus", $("#bs-from").value.trim() ? $("#bs-to") : $("#bs-from"));
     if(!date) return fail("e_date", $("#cm-date"));
+    if(date < today()) return fail("e_past_date", $("#cm-date"));
     if(!time) return fail("e_time", $("#cm-time"));
-    if(S.tab === "oneway"){ const r = renderOneway.routes[S.ow]; svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]); add(lab("Vehicle","गाडी"), carShort(OW_CARS[r[2]][S.owCar])); record.from = C[r[0]][0]; record.to = C[r[1]][0]; record.vehicle = carShort(OW_CARS[r[2]][S.owCar]); }
-    if(S.tab === "airport"){ svc = lab("Airport","एअरपोर्ट") + " · " + tx(AIRPORT[S.ap].n); add(lab("Vehicle","गाडी"), carShort(AIRPORT[S.ap].cars[S.apCar])); record.route = AIRPORT[S.ap].n[0]; record.vehicle = carShort(AIRPORT[S.ap].cars[S.apCar]); }
+    if(isPastTimeForDate(date, time)) return fail("e_past_time", $("#cm-time"));
+    if(S.tab === "oneway"){ const r = renderOneway.routes[S.ow]; svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]) + " (through website)"; add(lab("Vehicle","गाडी"), carShort(OW_CARS[r[2]][S.owCar])); record.type = `ONEWAY (${C[r[0]][0]} to ${C[r[1]][0]}) · through website`; record.bookingType = record.type; record.from = C[r[0]][0]; record.to = C[r[1]][0]; record.vehicle = carShort(OW_CARS[r[2]][S.owCar]); }
+    if(S.tab === "airport"){ svc = lab("Airport","एअरपोर्ट") + " · " + tx(AIRPORT[S.ap].n) + " (through website)"; add(lab("Vehicle","गाडी"), carShort(AIRPORT[S.ap].cars[S.apCar])); record.type = `AIRPORT (${AIRPORT[S.ap].n[0]}) · through website`; record.bookingType = record.type; record.route = AIRPORT[S.ap].n[0]; record.vehicle = carShort(AIRPORT[S.ap].cars[S.apCar]); }
     if(S.tab === "perkm"){
       const kmFromVal = $("#km-from").value.trim(), kmToVal = $("#km-to").value.trim();
-      svc = lab("Per km cab","प्रति किमी गाडी") + " · " + (S.trip===2 ? lab("Round trip","येऊन-जाऊन") : lab("One way","एका बाजूने"));
+      svc = lab("Per km cab","प्रति किमी गाडी") + " · " + (S.trip===2 ? lab("Round trip","येऊन-जाऊन") : lab("One way","एका बाजूने")) + " (through website)";
       add(lab("Vehicle","गाडी"), `${FLEET[S.kmCar].n} (${inr(FLEET[S.kmCar].r)}/km)`);
       add(lab("Route","रूट"), `${kmFromVal} → ${kmToVal}`);
       add(lab("Distance","अंतर"), `${$("#km-km").value} km${S.trip===2 ? " × 2" : ""}`);
+      record.type = `PER KM (${kmFromVal} to ${kmToVal}) · through website`;
+      record.bookingType = record.type;
       Object.assign(record, { vehicle: FLEET[S.kmCar].n, ratePerKm: FLEET[S.kmCar].r, from: kmFromVal, to: kmToVal, distanceKm: +$("#km-km").value, tripType: S.trip===2 ? "round" : "oneway" });
     }
-    if(S.tab === "darshan"){ svc = lab("Nashik Darshan","नाशिक दर्शन"); add(lab("Vehicle","गाडी"), carShort(DARSHAN_CARS[S.ds])); record.vehicle = carShort(DARSHAN_CARS[S.ds]); }
-    if(S.tab === "packages"){ const p = PACKAGES[S.pk]; svc = lab("Package","पॅकेज") + " · " + tx(p.n) + " " + lab("return","रिटर्न");
+    if(S.tab === "darshan"){ svc = lab("Nashik Darshan","नाशिक दर्शन") + " (through website)"; add(lab("Vehicle","गाडी"), carShort(DARSHAN_CARS[S.ds])); record.type = "NASHIK DARSHAN · through website"; record.bookingType = record.type; record.vehicle = carShort(DARSHAN_CARS[S.ds]); }
+    if(S.tab === "packages"){ const p = PACKAGES[S.pk]; svc = lab("Package","पॅकेज") + " · " + tx(p.n) + " " + lab("return","रिटर्न") + " (through website)";
       if(p.perkm){ add(lab("Vehicle","गाडी"), `${FLEET[S.pkKmCar].n} (${inr(FLEET[S.pkKmCar].r)}/km)`); add(lab("Distance","अंतर"), $("#pk-km").value + " km"); record.vehicle = FLEET[S.pkKmCar].n; record.distanceKm = +$("#pk-km").value; }
       else { add(lab("Vehicle","गाडी"), carShort(p.cars[S.pkCar])); record.vehicle = carShort(p.cars[S.pkCar]); }
+      record.type = `PACKAGE (${p.n[0]}) · through website`;
+      record.bookingType = record.type;
       record.packageName = p.n[0];
     }
-    if(S.tab === "buses"){ svc = lab("Bus inquiry","बस चौकशी"); add(lab("Bus","बस"), $("#bs-cap").value);
+    if(S.tab === "buses"){ svc = lab("Bus inquiry","बस चौकशी") + " (through website)"; add(lab("Bus","बस"), $("#bs-cap").value);
       add(lab("Route","रूट"), $("#bs-from").value.trim() + " → " + $("#bs-to").value.trim()); add(lab("Details","तपशील"), $("#bs-msg").value.trim());
+      record.type = `BUS (${$("#bs-from").value.trim()} to ${$("#bs-to").value.trim()}) · through website`;
+      record.bookingType = record.type;
       Object.assign(record, { busSize: $("#bs-cap").value, from: $("#bs-from").value.trim(), to: $("#bs-to").value.trim(), details: $("#bs-msg").value.trim() });
     }
     add(lab("Date","तारीख"), fmtDate(date)); add(lab("Pickup time","पिकअप वेळ"), fmtTime(time)); if(S.tab !== "buses") add(lab("Pickup address","पिकअप पत्ता"), addr);
@@ -1332,6 +1365,26 @@ $("#tabs").addEventListener("keydown", e => {
 $$("[data-dir]").forEach(b => b.addEventListener("click", () => { S.dir = b.dataset.dir; S.time = null; renderSharing(); update(); }));
 $("#sh-car").addEventListener("change", e => { S.car = +e.target.value; S.seats.clear(); renderSharing(); update(); });
 $("#sh-car-map").addEventListener("click", e => { const b = e.target.closest("[data-seat]"); if(!b) return; const c = b.dataset.seat; S.seats.has(c) ? S.seats.delete(c) : S.seats.add(c); b.setAttribute("aria-pressed", S.seats.has(c)); $("#err").classList.remove("on"); update(); });
+["#sh-date","#cm-date"].forEach(sel => {
+  $(sel).addEventListener("change", e => {
+    const t0 = today();
+    e.target.min = t0;
+    if(e.target.value && e.target.value < t0){
+      e.target.value = t0;
+      fail("e_past_date", e.target);
+    } else {
+      $("#err").classList.remove("on");
+    }
+  });
+});
+$("#cm-time").addEventListener("change", e => {
+  const dVal = $("#cm-date").value || today();
+  if(e.target.value && isPastTimeForDate(dVal, e.target.value)){
+    fail("e_past_time", e.target);
+  } else {
+    $("#err").classList.remove("on");
+  }
+});
 $("#ow-route").addEventListener("change", e => { S.ow = +e.target.value; renderOneway(); update(); });
 $("#ap-route").addEventListener("change", e => { S.ap = +e.target.value; renderAirport(); update(); });
 $("#km-car").addEventListener("change", e => { S.kmCar = +e.target.value; update(); });
