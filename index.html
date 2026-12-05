@@ -293,7 +293,7 @@ html[lang="mr"] .hero-sub{font-size:18px}
 @media (max-width:899px){.hero-cta{display:none}}
 @media (max-width:420px){.c-head{flex-direction:column;align-items:flex-start;gap:2px}}
 
-/* ---------- booking console (fit to screen on mobile + grid tabs + uniform dark selected state) ---------- */
+/* ---------- booking console ---------- */
 .console{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-lg);box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.35);scroll-margin-top:90px;min-width:0;max-width:100%;overflow:hidden}
 @media (max-width:999px){
   .hero-bottom-section{padding-left:0;padding-right:0}
@@ -694,19 +694,19 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ap-cars" style="grid-template-columns:1fr" role="group"></div></div>
           </div>
 
-          <!-- Per km -->
+          <!-- Per km (Manual From / To like Buses portal) -->
           <div class="pane" role="tabpanel" id="p-perkm" data-pane="perkm" hidden>
             <label class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><select id="km-car"></select></label>
             <div class="row two">
-              <label class="fld"><span data-t="lbl_from">From</span><select id="km-from"></select></label>
-              <label class="fld"><span data-t="lbl_to">To</span><select id="km-to"></select></label>
+              <label class="fld"><span data-t="lbl_from">From</span><input type="text" id="km-from" data-ph="ph_from" placeholder="e.g. Nashik"></label>
+              <label class="fld"><span data-t="lbl_to">To</span><input type="text" id="km-to" data-ph="ph_to" placeholder="e.g. Goa"></label>
             </div>
             <div class="seg" role="group" aria-label="Trip type">
               <button type="button" data-trip="1" aria-pressed="true" data-t="trip_one">One way</button>
               <button type="button" data-trip="2" aria-pressed="false" data-t="trip_round">Round trip</button>
             </div>
-            <label class="fld" style="margin-bottom:6px"><span data-t="lbl_km">Distance (km)</span><input type="number" id="km-km" min="1" inputmode="numeric"></label>
-            <p class="hint" style="margin-top:4px" data-t="km_hint">Approximate road distance. Change it if your route is different.</p>
+            <label class="fld" style="margin-bottom:6px"><span data-t="lbl_km">Distance (km)</span><input type="number" id="km-km" min="1" inputmode="numeric" data-ph="ph_km" placeholder="Enter km"></label>
+            <p class="hint" style="margin-top:4px" data-t="km_hint">Enter your route distance in km to see estimated fare.</p>
           </div>
 
           <!-- Darshan -->
@@ -910,8 +910,39 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
 (function(){
 "use strict";
 const WA = "919890896040";
+const APP_PKG = "io.github.vishalrahane94_tech.twa";
 
-/* ---------------- data (from client's booking app, 27 Oct 2026) ---------------- */
+/* ---------------- Firebase Owner Dashboard Sync Config ---------------- */
+const OWNER_DASHBOARD_SYNC = {
+  enabled: true,
+  databaseURL: "https://gurukrupa--tours--travels-default-rtdb.firebaseio.com",
+  path: "bookings",
+  sourceLabel: "through website"
+};
+
+async function syncBookingToOwnerDashboard(payload){
+  if(!OWNER_DASHBOARD_SYNC.enabled || !OWNER_DASHBOARD_SYNC.databaseURL) return;
+  try{
+    const base = OWNER_DASHBOARD_SYNC.databaseURL.replace(/\/+$/,"");
+    const cleanPath = OWNER_DASHBOARD_SYNC.path.replace(/^\/+|\/+$/g,"");
+    const url = `${base}/${cleanPath}.json`;
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...payload,
+        source: "website",
+        bookedVia: OWNER_DASHBOARD_SYNC.sourceLabel,
+        appId: APP_PKG,
+        status: payload.status || "pending",
+        createdAt: new Date().toISOString()
+      }),
+      keepalive: true
+    });
+  }catch(_e){}
+}
+
+/* ---------------- data ---------------- */
 const P = {
   thakkar:["Thakkar Bazaar","ठक्कर बाजार"], dwarka:["Dwarka Circle","द्वारका सर्कल"], mnaka:["Mumbai Naka","मुंबई नाका"],
   govind:["Govind Nagar","गोविंद नगर"], tunnel:["Tunnel","टनेल"], pawan:["Pawan Hotel","पवन हॉटेल"],
@@ -963,17 +994,6 @@ const FLEET = [
   {n:"Innova Crysta", r:20, s:["Premium diesel SUV · 7 + driver","प्रीमियम डिझेल एसयूव्ही · ७ + ड्रायव्हर"], img:"crysta.jpg"},
   {n:"Force Urbania", r:35, s:["Luxury van for groups","ग्रुपसाठी लक्झरी व्हॅन"], img:"Urbania.jpg"}
 ];
-const PLACES = [["Nashik","नाशिक"],["Mumbai","मुंबई"],["Pune","पुणे"],["Shirdi","शिर्डी"],["Trimbakeshwar","त्र्यंबकेश्वर"],["Chh. Sambhajinagar","छ. संभाजीनगर"],["Shani Shingnapur","शनी शिंगणापूर"],["Saptashrungi Vani","सप्तशृंगी वणी"],["Other","इतर"]];
-const KM = [
-  [0,167,210,88,28,185,150,60],
-  [167,0,150,240,180,335,290,225],
-  [210,150,0,185,235,235,160,270],
-  [88,240,185,0,115,110,70,140],
-  [28,180,235,115,0,210,175,85],
-  [185,335,235,110,210,0,85,215],
-  [150,290,160,70,175,85,0,200],
-  [60,225,270,140,85,215,200,0]
-];
 const DARSHAN_STOPS = [["Trimbakeshwar Jyotirlinga","त्र्यंबकेश्वर ज्योतिर्लिंग"],["Shri Swami Samarth Gurupeeth","श्री स्वामी समर्थ गुरुपीठ"],["Anjaneri Hanuman Temple","अंजनेरी हनुमान मंदिर"],["Someshwar","सोमेश्वर"],["Sadhana Misal, Grape Embassy","साधना मिसळ, ग्रेप एम्बसी"],["Panchavati","पंचवटी"],["Tapovan","तपोवन"],["Swaminarayan Temple","स्वामीनारायण मंदिर"],["Anna Ganpati","अण्णा गणपती"],["Muktidham","मुक्तिधाम"]];
 const DARSHAN_CARS = [[["Sedan","सेडान"],["4 + driver","४ + ड्रायव्हर"],3600],[["Ertiga","अर्टिगा"],["6 + driver","६ + ड्रायव्हर"],4500],[["Innova, Carens","इनोव्हा, केरेन्स"],["7 + driver","७ + ड्रायव्हर"],5500]];
 const PACKAGES = [
@@ -1015,12 +1035,12 @@ const T = {
  ladies_note:["Ladies special: only women travellers in this cab.","लेडीज स्पेशल: या गाडीत फक्त महिला प्रवासी."],
  lbl_route:["Route","रूट"], lbl_vehicle:["Vehicle","गाडी"], toll_inc:["Toll is included in every one-way fare.","सर्व वन-वे भाड्यात टोल समाविष्ट आहे."],
  lbl_from:["From","कुठून"], lbl_to:["To","कुठे"], trip_one:["One way","एका बाजूने"], trip_round:["Round trip","येऊन-जाऊन"],
- lbl_km:["Distance (km)","अंतर (किमी)"], km_hint:["Approximate road distance. Change it if your route is different.","अंदाजे रस्त्याचे अंतर. तुमचा रूट वेगळा असल्यास बदला."],
+ lbl_km:["Distance (km)","अंतर (किमी)"], km_hint:["Enter your route distance in km to see estimated fare.","अंदाजे भाड्यासाठी रूटचे अंतर किमीमध्ये टाका."],
  lbl_km_rt:["Total distance, both ways (km)","एकूण अंतर, येऊन-जाऊन (किमी)"],
  darshan_hint:["Full-day tour: Trimbakeshwar, Swami Samarth Gurupeeth, Anjaneri, Panchavati, Tapovan and more.","पूर्ण दिवसाची टूर: त्र्यंबकेश्वर, स्वामी समर्थ गुरुपीठ, अंजनेरी, पंचवटी, तपोवन आणि बरेच काही."],
  lbl_package:["Package","पॅकेज"], lbl_bus:["Bus size","बसची क्षमता"], lbl_details:["Group size, stops, return date","प्रवासी संख्या, थांबे, परतीची तारीख"],
  lbl_time:["Pickup time","पिकअपची वेळ"], lbl_addr:["Pickup address","पिकअपचा पत्ता"], lbl_name:["Your name","तुमचे नाव"], lbl_mobile:["Mobile number","मोबाईल नंबर"],
- ph_from:["e.g. Nashik","उदा. नाशिक"], ph_to:["e.g. Goa","उदा. गोवा"], ph_addr:["Area, landmark","परिसर, खूण"], ph_mobile:["10 digits","१० अंकी नंबर"],
+ ph_from:["e.g. Nashik","उदा. नाशिक"], ph_to:["e.g. Goa","उदा. गोवा"], ph_km:["Enter km","किमी टाका"], ph_addr:["Area, landmark","परिसर, खूण"], ph_mobile:["10 digits","१० अंकी नंबर"],
  tot_fare:["Fare","भाडे"], tot_est:["Estimated fare","अंदाजे भाडे"], tot_seats:["Total for seats","सीटचे एकूण भाडे"], tot_quote:["Fare","भाडे"], quote:["We’ll send a quote","आम्ही कोटेशन पाठवू"],
  send:["Send booking on WhatsApp","व्हॉट्सॲपवर बुकिंग पाठवा"], send_bus:["Send inquiry on WhatsApp","व्हॉट्सॲपवर चौकशी पाठवा"],
  c_note:["Our team confirms availability and payment on WhatsApp before your trip.","प्रवासाआधी आमची टीम व्हॉट्सॲपवर उपलब्धता आणि पेमेंट कन्फर्म करेल."],
@@ -1051,7 +1071,7 @@ const T = {
  cta_wa:["WhatsApp us","व्हॉट्सॲप करा"], m_call:["Call","कॉल"], m_book:["Book a ride","राईड बुक करा"],
  e_name:["Enter your name.","तुमचे नाव लिहा."], e_phone:["Enter a 10-digit mobile number.","१० अंकी मोबाईल नंबर लिहा."], e_date:["Choose a travel date.","प्रवासाची तारीख निवडा."],
  e_time:["Choose a time.","वेळ निवडा."], e_seat:["Choose at least one seat.","किमान एक सीट निवडा."], e_dep:["Choose a departure time.","सुटण्याची वेळ निवडा."],
- e_km:["Enter the distance in km.","अंतर किमीमध्ये लिहा."], e_bus:["Enter where the bus starts and goes.","बस कुठून कुठे जाणार ते लिहा."], e_same:["From and To can’t be the same.","कुठून आणि कुठे एकच असू शकत नाही."],
+ e_km:["Enter the distance in km.","अंतर किमीमध्ये लिहा."], e_route:["Enter From and To points.","कुठून आणि कुठे जायचे ते लिहा."], e_bus:["Enter where the bus starts and goes.","बस कुठून कुठे जाणार ते लिहा."],
  driver:["Driver","ड्रायव्हर"]
 };
 
@@ -1074,7 +1094,7 @@ const carLabel = c => tx(c[0]) + (c[1] ? " · " + tx(c[1]) : "") + " — " + inr
 const carShort = c => tx(c[0]) + (c[1] ? " (" + tx(c[1]) + ")" : "");
 
 /* ---------------- state ---------------- */
-const S = { tab:"sharing", dir:"np", car:0, time:null, seats:new Set(), ow:0, owCar:0, ap:0, apCar:0, kmCar:0, kmFrom:0, kmTo:2, trip:1, ds:0, pk:0, pkCar:0, pkKmCar:0 };
+const S = { tab:"sharing", dir:"np", car:0, time:null, seats:new Set(), ow:0, owCar:0, ap:0, apCar:0, kmCar:0, trip:1, ds:0, pk:0, pkCar:0, pkKmCar:0 };
 
 /* ---------------- console rendering ---------------- */
 function renderTabs(){
@@ -1133,15 +1153,7 @@ function renderAirport(){
 }
 function renderPerkm(){
   $("#km-car").innerHTML = FLEET.map((f,i) => `<option value="${i}" ${i===S.kmCar?"selected":""}>${f.n} — ${inr(f.r)}${t("per_km")}</option>`).join("");
-  const opts = PLACES.map((p,i) => `<option value="${i}">${tx(p)}</option>`).join("");
-  $("#km-from").innerHTML = opts; $("#km-to").innerHTML = opts;
-  $("#km-from").value = S.kmFrom; $("#km-to").value = S.kmTo;
   $$("[data-trip]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.trip===S.trip));
-}
-function autoKm(){
-  const a = S.kmFrom, b = S.kmTo;
-  if(a < 8 && b < 8 && a !== b) $("#km-km").value = KM[a][b];
-  else if(a === 8 || b === 8) $("#km-km").value = "";
 }
 function renderDarshan(){
   chipGroup($("#ds-cars"), DARSHAN_CARS.map(carLabel), S.ds, i => { S.ds = i; renderDarshan(); update(); });
@@ -1194,6 +1206,8 @@ function build(){
   const lab = (en,mr) => L ? mr : en;
   const f = fare();
   let svc = "";
+  const record = { type: S.tab, customerName: name, customerPhone: phone, fare: f.v, isEstimate: !!f.est };
+
   if(S.tab === "sharing"){
     const date = $("#sh-date").value, seats = seatList();
     if(!date) return fail("e_date", $("#sh-date"));
@@ -1204,37 +1218,56 @@ function build(){
     add(lab("Car","गाडी"), tx(SHARING.cars[S.car].n));
     add(lab("Seats","सीट"), seats.map(s => `${s.c} (${inr(s.p)})`).join(", "));
     add(lab("Pickup","पिकअप"), $("#sh-pick").value); add(lab("Drop","ड्रॉप"), $("#sh-drop").value);
+    Object.assign(record, { date, time: S.time, car: SHARING.cars[S.car].n[0], seats: seats.map(s=>s.c), pickup: $("#sh-pick").value, drop: $("#sh-drop").value });
   } else {
     const date = $("#cm-date").value, time = $("#cm-time").value, addr = $("#cm-addr").value.trim();
-    if(S.tab === "perkm"){ if(S.kmFrom !== 8 && S.kmFrom === S.kmTo) return fail("e_same", $("#km-to")); if(!(+$("#km-km").value > 0)) return fail("e_km", $("#km-km")); }
+    if(S.tab === "perkm"){
+      const kmFromVal = $("#km-from").value.trim(), kmToVal = $("#km-to").value.trim();
+      if(!kmFromVal || !kmToVal) return fail("e_route", !kmFromVal ? $("#km-from") : $("#km-to"));
+      if(!(+$("#km-km").value > 0)) return fail("e_km", $("#km-km"));
+    }
     if(S.tab === "packages" && PACKAGES[S.pk].perkm && !(+$("#pk-km").value > 0)) return fail("e_km", $("#pk-km"));
     if(S.tab === "buses" && (!$("#bs-from").value.trim() || !$("#bs-to").value.trim())) return fail("e_bus", $("#bs-from").value.trim() ? $("#bs-to") : $("#bs-from"));
     if(!date) return fail("e_date", $("#cm-date"));
     if(!time) return fail("e_time", $("#cm-time"));
-    if(S.tab === "oneway"){ const r = renderOneway.routes[S.ow]; svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]); add(lab("Vehicle","गाडी"), carShort(OW_CARS[r[2]][S.owCar])); }
-    if(S.tab === "airport"){ svc = lab("Airport","एअरपोर्ट") + " · " + tx(AIRPORT[S.ap].n); add(lab("Vehicle","गाडी"), carShort(AIRPORT[S.ap].cars[S.apCar])); }
-    if(S.tab === "perkm"){ svc = lab("Per km cab","प्रति किमी गाडी") + " · " + (S.trip===2 ? lab("Round trip","येऊन-जाऊन") : lab("One way","एका बाजूने"));
+    if(S.tab === "oneway"){ const r = renderOneway.routes[S.ow]; svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]); add(lab("Vehicle","गाडी"), carShort(OW_CARS[r[2]][S.owCar])); record.from = C[r[0]][0]; record.to = C[r[1]][0]; record.vehicle = carShort(OW_CARS[r[2]][S.owCar]); }
+    if(S.tab === "airport"){ svc = lab("Airport","एअरपोर्ट") + " · " + tx(AIRPORT[S.ap].n); add(lab("Vehicle","गाडी"), carShort(AIRPORT[S.ap].cars[S.apCar])); record.route = AIRPORT[S.ap].n[0]; record.vehicle = carShort(AIRPORT[S.ap].cars[S.apCar]); }
+    if(S.tab === "perkm"){
+      const kmFromVal = $("#km-from").value.trim(), kmToVal = $("#km-to").value.trim();
+      svc = lab("Per km cab","प्रति किमी गाडी") + " · " + (S.trip===2 ? lab("Round trip","येऊन-जाऊन") : lab("One way","एका बाजूने"));
       add(lab("Vehicle","गाडी"), `${FLEET[S.kmCar].n} (${inr(FLEET[S.kmCar].r)}/km)`);
-      add(lab("Route","रूट"), `${$("#km-from").selectedOptions[0].text} → ${$("#km-to").selectedOptions[0].text}`);
-      add(lab("Distance","अंतर"), `${$("#km-km").value} km${S.trip===2 ? " × 2" : ""}`); }
-    if(S.tab === "darshan"){ svc = lab("Nashik Darshan","नाशिक दर्शन"); add(lab("Vehicle","गाडी"), carShort(DARSHAN_CARS[S.ds])); }
+      add(lab("Route","रूट"), `${kmFromVal} → ${kmToVal}`);
+      add(lab("Distance","अंतर"), `${$("#km-km").value} km${S.trip===2 ? " × 2" : ""}`);
+      Object.assign(record, { vehicle: FLEET[S.kmCar].n, ratePerKm: FLEET[S.kmCar].r, from: kmFromVal, to: kmToVal, distanceKm: +$("#km-km").value, tripType: S.trip===2 ? "round" : "oneway" });
+    }
+    if(S.tab === "darshan"){ svc = lab("Nashik Darshan","नाशिक दर्शन"); add(lab("Vehicle","गाडी"), carShort(DARSHAN_CARS[S.ds])); record.vehicle = carShort(DARSHAN_CARS[S.ds]); }
     if(S.tab === "packages"){ const p = PACKAGES[S.pk]; svc = lab("Package","पॅकेज") + " · " + tx(p.n) + " " + lab("return","रिटर्न");
-      if(p.perkm){ add(lab("Vehicle","गाडी"), `${FLEET[S.pkKmCar].n} (${inr(FLEET[S.pkKmCar].r)}/km)`); add(lab("Distance","अंतर"), $("#pk-km").value + " km"); }
-      else add(lab("Vehicle","गाडी"), carShort(p.cars[S.pkCar])); }
+      if(p.perkm){ add(lab("Vehicle","गाडी"), `${FLEET[S.pkKmCar].n} (${inr(FLEET[S.pkKmCar].r)}/km)`); add(lab("Distance","अंतर"), $("#pk-km").value + " km"); record.vehicle = FLEET[S.pkKmCar].n; record.distanceKm = +$("#pk-km").value; }
+      else { add(lab("Vehicle","गाडी"), carShort(p.cars[S.pkCar])); record.vehicle = carShort(p.cars[S.pkCar]); }
+      record.packageName = p.n[0];
+    }
     if(S.tab === "buses"){ svc = lab("Bus inquiry","बस चौकशी"); add(lab("Bus","बस"), $("#bs-cap").value);
-      add(lab("Route","रूट"), $("#bs-from").value.trim() + " → " + $("#bs-to").value.trim()); add(lab("Details","तपशील"), $("#bs-msg").value.trim()); }
+      add(lab("Route","रूट"), $("#bs-from").value.trim() + " → " + $("#bs-to").value.trim()); add(lab("Details","तपशील"), $("#bs-msg").value.trim());
+      Object.assign(record, { busSize: $("#bs-cap").value, from: $("#bs-from").value.trim(), to: $("#bs-to").value.trim(), details: $("#bs-msg").value.trim() });
+    }
     add(lab("Date","तारीख"), fmtDate(date)); add(lab("Pickup time","पिकअप वेळ"), fmtTime(time)); if(S.tab !== "buses") add(lab("Pickup address","पिकअप पत्ता"), addr);
+    Object.assign(record, { date, time, pickupAddress: addr });
   }
   if(!name) return fail("e_name", $("#cu-name"));
   if(!/^[6-9]\d{9}$/.test(phone)) return fail("e_phone", $("#cu-phone"));
   if(f.v !== null) add(f.est ? lab("Estimated fare","अंदाजे भाडे") : lab("Fare","भाडे"), inr(f.v));
   add(lab("Name","नाव"), name); add(lab("Mobile","मोबाईल"), phone);
-  return `${lab("*New booking request — Gurukrupa Tours*","*नवीन बुकिंग विनंती — गुरुकृपा टूर्स*")}\n${svc}\n\n` + lines.join("\n");
+  add(lab("Booked via","बुकिंग माध्यम"), "through website");
+  return {
+    text: `${lab("*New booking request — Gurukrupa Tours*","*नवीन बुकिंग विनंती — गुरुकृपा टूर्स*")}\n${svc}\n\n` + lines.join("\n"),
+    record
+  };
 }
 $("#send").addEventListener("click", () => {
   $("#err").classList.remove("on");
-  const msg = build(); if(!msg) return;
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  const built = build(); if(!built) return;
+  syncBookingToOwnerDashboard(built.record);
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(built.text), "_blank", "noopener");
 });
 
 /* ---------------- page sections ---------------- */
@@ -1302,8 +1335,6 @@ $("#sh-car-map").addEventListener("click", e => { const b = e.target.closest("[d
 $("#ow-route").addEventListener("change", e => { S.ow = +e.target.value; renderOneway(); update(); });
 $("#ap-route").addEventListener("change", e => { S.ap = +e.target.value; renderAirport(); update(); });
 $("#km-car").addEventListener("change", e => { S.kmCar = +e.target.value; update(); });
-$("#km-from").addEventListener("change", e => { S.kmFrom = +e.target.value; autoKm(); update(); });
-$("#km-to").addEventListener("change", e => { S.kmTo = +e.target.value; autoKm(); update(); });
 $("#km-km").addEventListener("input", update);
 $$("[data-trip]").forEach(b => b.addEventListener("click", () => { S.trip = +b.dataset.trip; renderPerkm(); update(); }));
 $("#pk-route").addEventListener("change", e => { S.pk = +e.target.value; renderPackages(); update(); });
@@ -1323,7 +1354,6 @@ const hdr = $("#hdr"); const onScroll = () => hdr.classList.toggle("solid", scro
 $("#yr").textContent = new Date().getFullYear();
 let start = "en";
 try{ const q = new URLSearchParams(location.search).get("lang"); start = q || localStorage.getItem("gk_lang") || "en"; }catch(e){}
-autoKm();
 applyLang(start);
 })();
 </script>
