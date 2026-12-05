@@ -371,7 +371,7 @@ html[lang="mr"] .fld > span{font-size:14px}
 .dt-alert.on{display:block}
 html[lang="mr"] .dt-alert{font-size:13.5px}
 
-/* single current location send button for non-sharing portals */
+/* single current location send button + live preview box */
 .loc-send-btn{
   width:100%;
   display:flex;
@@ -379,7 +379,7 @@ html[lang="mr"] .dt-alert{font-size:13.5px}
   justify-content:center;
   gap:8px;
   margin-top:8px;
-  margin-bottom:12px;
+  margin-bottom:8px;
   padding:10px 14px;
   border-radius:var(--r-sm);
   border:1.5px solid var(--n900);
@@ -393,6 +393,22 @@ html[lang="mr"] .dt-alert{font-size:13.5px}
 .loc-send-btn.sent{background:#ecfdf3;border-color:#15803d;color:#166534}
 .loc-send-btn svg{width:17px;height:17px;flex:none}
 html[lang="mr"] .loc-send-btn{font-size:14.5px}
+
+.loc-preview{
+  display:none;
+  margin-bottom:12px;
+  padding:9px 11px;
+  border-radius:var(--r-sm);
+  background:#f0fdf4;
+  border:1px solid #86efac;
+  color:#14532d;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.4;
+  word-break:break-all;
+}
+.loc-preview.on{display:block}
+.loc-preview a{color:#0f5132;text-decoration:underline;font-weight:700}
 
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mist);border-radius:var(--r-sm);padding:4px;gap:4px;margin-bottom:12px}
 .seg button{padding:9px 6px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--slate);transition:all .15s}
@@ -739,6 +755,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="pane" role="tabpanel" id="p-oneway" data-pane="oneway" hidden>
             <label class="fld" style="margin-bottom:4px"><span data-t="lbl_route">Route</span><select id="ow-route"></select></label>
             <button type="button" class="loc-send-btn" data-loc-btn="oneway"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
+            <div class="loc-preview" data-loc-preview="oneway"></div>
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ow-cars" style="grid-template-columns:1fr" role="group"></div></div>
             <p class="hint" data-t="toll_inc">Toll is included in every one-way fare.</p>
           </div>
@@ -747,6 +764,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="pane" role="tabpanel" id="p-airport" data-pane="airport" hidden>
             <label class="fld" style="margin-bottom:4px"><span data-t="lbl_route">Route</span><select id="ap-route"></select></label>
             <button type="button" class="loc-send-btn" data-loc-btn="airport"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
+            <div class="loc-preview" data-loc-preview="airport"></div>
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ap-cars" style="grid-template-columns:1fr" role="group"></div></div>
           </div>
 
@@ -754,6 +772,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="pane" role="tabpanel" id="p-perkm" data-pane="perkm" hidden>
             <label class="fld" style="margin-bottom:4px"><span data-t="lbl_vehicle">Vehicle</span><select id="km-car"></select></label>
             <button type="button" class="loc-send-btn" data-loc-btn="perkm"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
+            <div class="loc-preview" data-loc-preview="perkm"></div>
             <div class="row two">
               <label class="fld"><span data-t="lbl_from">From</span><input type="text" id="km-from" data-ph="ph_from" placeholder="e.g. Nashik"></label>
               <label class="fld"><span data-t="lbl_to">To</span><input type="text" id="km-to" data-ph="ph_to" placeholder="e.g. Goa"></label>
@@ -770,6 +789,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="pane" role="tabpanel" id="p-darshan" data-pane="darshan" hidden>
             <p class="hint" style="margin-top:0" data-t="darshan_hint">Full-day tour: Trimbakeshwar, Swami Samarth Gurupeeth, Anjaneri, Panchavati, Tapovan and more.</p>
             <button type="button" class="loc-send-btn" data-loc-btn="darshan"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
+            <div class="loc-preview" data-loc-preview="darshan"></div>
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ds-cars" style="grid-template-columns:1fr" role="group"></div></div>
           </div>
 
@@ -777,6 +797,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="pane" role="tabpanel" id="p-packages" data-pane="packages" hidden>
             <label class="fld" style="margin-bottom:4px"><span data-t="lbl_package">Package</span><select id="pk-route"></select></label>
             <button type="button" class="loc-send-btn" data-loc-btn="packages"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
+            <div class="loc-preview" data-loc-preview="packages"></div>
             <div class="fld" style="margin-bottom:12px" id="pk-cars-wrap"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="pk-cars" style="grid-template-columns:1fr" role="group"></div></div>
             <div id="pk-km-wrap" hidden>
               <label class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><select id="pk-kmcar"></select></label>
@@ -789,6 +810,7 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <div class="pane" role="tabpanel" id="p-buses" data-pane="buses" hidden>
             <label class="fld" style="margin-bottom:4px"><span data-t="lbl_bus">Bus size</span><select id="bs-cap"></select></label>
             <button type="button" class="loc-send-btn" data-loc-btn="buses"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
+            <div class="loc-preview" data-loc-preview="buses"></div>
             <div class="row two">
               <label class="fld"><span data-t="lbl_from">From</span><input type="text" id="bs-from" data-ph="ph_from" placeholder="e.g. Nashik"></label>
               <label class="fld"><span data-t="lbl_to">To</span><input type="text" id="bs-to" data-ph="ph_to" placeholder="e.g. Goa"></label>
@@ -985,7 +1007,7 @@ const OWNER_DASHBOARD_SYNC = {
   enabled: true,
   databaseURL: "https://gurukrupa--tours--travels-default-rtdb.firebaseio.com",
   path: "bookings",
-  sourceLabel: "through website"
+  sourceLabel: "THROUGH WEBSITE"
 };
 
 async function syncBookingToOwnerDashboard(payload){
@@ -994,6 +1016,7 @@ async function syncBookingToOwnerDashboard(payload){
     const base = OWNER_DASHBOARD_SYNC.databaseURL.replace(/\/+$/,"");
     const cleanPath = OWNER_DASHBOARD_SYNC.path.replace(/^\/+|\/+$/g,"");
     const url = `${base}/${cleanPath}.json`;
+    const nowLocal = new Date().toLocaleString("mr-IN", { day:"numeric", month:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true });
     await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1003,6 +1026,7 @@ async function syncBookingToOwnerDashboard(payload){
         bookedVia: OWNER_DASHBOARD_SYNC.sourceLabel,
         appId: APP_PKG,
         status: payload.status || "pending",
+        timestamp: nowLocal,
         createdAt: new Date().toISOString()
       }),
       keepalive: true
@@ -1182,6 +1206,7 @@ function chipGroup(el, items, sel, onPick){
 }
 const carLabel = c => tx(c[0]) + (c[1] ? " · " + tx(c[1]) : "") + " — " + inr(c[2]);
 const carShort = c => tx(c[0]) + (c[1] ? " (" + tx(c[1]) + ")" : "");
+const carAppFormat = c => tx(c[0]).toUpperCase() + (c[1] ? " (" + tx(c[1]) + ")" : "") + " - ₹" + c[2];
 
 /* ---------------- inline red alert helpers ---------------- */
 function setFieldAlert(inputEl, alertEl, msgKey){
@@ -1248,12 +1273,69 @@ function validateCommonDateTime(){
   return ok;
 }
 
-/* ---------------- current location send for non-sharing portals ---------------- */
+/* ---------------- current location send + visible box + tab reset ---------------- */
 let latestLocation = null;
+
+function clearLocationUI(){
+  latestLocation = null;
+  $$("[data-loc-btn]").forEach(btn => {
+    btn.classList.remove("sent");
+    const sp = btn.querySelector("span");
+    if(sp) sp.textContent = t("loc_send");
+  });
+  $$("[data-loc-preview]").forEach(box => {
+    box.innerHTML = "";
+    box.classList.remove("on");
+  });
+}
+
+function resetPortalDataOnSwitch(prevTab, nextTab){
+  if(prevTab === nextTab) return;
+  clearLocationUI();
+  setFieldAlert($("#sh-date"), $("#sh-date-alert"), null);
+  setFieldAlert(null, $("#sh-time-alert"), null);
+  setFieldAlert($("#cm-date"), $("#cm-date-alert"), null);
+  setFieldAlert($("#cm-time"), $("#cm-time-alert"), null);
+
+  // Reset Sharing state
+  S.dir = "np";
+  S.car = 0;
+  S.time = null;
+  S.seats.clear();
+  renderSharing.sameDir = null;
+  $("#sh-date").value = today();
+
+  // Reset One way, Airport, Per km, Darshan, Packages, Buses
+  S.ow = 0; S.owCar = 0;
+  S.ap = 0; S.apCar = 0;
+  S.kmCar = 0; S.trip = 1;
+  $("#km-from").value = "";
+  $("#km-to").value = "";
+  $("#km-km").value = "";
+  S.ds = 0;
+  S.pk = 0; S.pkCar = 0; S.pkKmCar = 0;
+  $("#pk-km").value = "";
+  $("#bs-cap").selectedIndex = 0;
+  $("#bs-from").value = "";
+  $("#bs-to").value = "";
+  $("#bs-msg").value = "";
+
+  // Reset common date, time & pickup address
+  $("#cm-date").value = today();
+  $("#cm-time").value = "";
+  $("#cm-addr").value = "";
+
+  renderSharing();
+  renderOneway();
+  renderAirport();
+  renderPerkm();
+  renderDarshan();
+  renderPackages();
+  renderBuses();
+}
 
 function sendCurrentLocationForTab(tabName, btnEl){
   if(!navigator.geolocation){
-    setFieldAlert(null, $("#cm-date-alert"), null);
     $("#err").textContent = t("loc_denied");
     $("#err").classList.add("on");
     return;
@@ -1265,19 +1347,25 @@ function sendCurrentLocationForTab(tabName, btnEl){
 
   navigator.geolocation.getCurrentPosition(
     pos => {
-      const lat = pos.coords.latitude.toFixed(6);
-      const lng = pos.coords.longitude.toFixed(6);
+      const lat = pos.coords.latitude.toFixed(5);
+      const lng = pos.coords.longitude.toFixed(5);
       const mapLink = `https://maps.google.com/?q=${lat},${lng}`;
-      latestLocation = { lat, lng, mapLink };
+      const formattedLoc = `📍 Current Location (${lat}, ${lng}) - ${mapLink}`;
+      latestLocation = { lat, lng, mapLink, formatted: formattedLoc };
+
+      const previewBox = document.querySelector(`[data-loc-preview="${tabName}"]`);
+      if(previewBox){
+        previewBox.innerHTML = `📍 Current Location (${lat}, ${lng}) - <a href="${mapLink}" target="_blank" rel="noopener">${mapLink}</a>`;
+        previewBox.classList.add("on");
+      }
 
       if(tabName === "buses"){
         const cur = $("#bs-msg").value.trim();
-        const locLine = `Current Location: ${mapLink} (${lat}, ${lng})`;
         if(!cur.includes(mapLink)){
-          $("#bs-msg").value = cur ? `${cur}\n${locLine}` : locLine;
+          $("#bs-msg").value = cur ? `${cur}\n${formattedLoc}` : formattedLoc;
         }
       } else {
-        $("#cm-addr").value = `Current Location: ${mapLink} (${lat}, ${lng})`;
+        $("#cm-addr").value = formattedLoc;
       }
 
       if(btnEl){
@@ -1301,7 +1389,11 @@ const S = { tab:"sharing", dir:"np", car:0, time:null, seats:new Set(), ow:0, ow
 function renderTabs(){
   $("#tabs").innerHTML = TABS.map(([id,ic,n]) => `<button type="button" class="tab" role="tab" id="t-${id}" aria-controls="p-${id}" aria-selected="${S.tab===id}" data-tab="${id}"><svg><use href="#${ic}"/></svg>${tx(n)}</button>`).join("");
 }
-function setTab(id, scroll){
+function setTab(id, scroll, preserveState){
+  const prevTab = S.tab;
+  if(!preserveState && prevTab !== id){
+    resetPortalDataOnSwitch(prevTab, id);
+  }
   S.tab = id;
   $$(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===id));
   $$("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== id);
@@ -1422,7 +1514,16 @@ function build(){
   const f = fare();
   let svc = "";
   let baseType = S.tab.toUpperCase();
-  const record = { type: `${baseType} (through website)`, bookingType: `${baseType} (through website)`, customerName: name, customerPhone: phone, fare: f.v, isEstimate: !!f.est };
+  const record = {
+    type: `${baseType} · THROUGH WEBSITE`,
+    bookingType: `${baseType} · THROUGH WEBSITE`,
+    name,
+    phone,
+    customerName: name,
+    customerPhone: phone,
+    fare: f.v,
+    isEstimate: !!f.est
+  };
 
   if(S.tab === "sharing"){
     const date = $("#sh-date").value, seats = seatList();
@@ -1438,15 +1539,24 @@ function build(){
       return fail("e_past_time", $("#sh-times .chip"));
     }
     if(!seats.length) return fail("e_seat", $("#sh-car-map .seat:not(.driver)"));
-    svc = lab("Sharing cab","शेअरिंग कॅब") + " · " + tx(SHARING[S.dir].name) + " (through website)";
+    svc = lab("Sharing cab","शेअरिंग कॅब") + " · " + tx(SHARING[S.dir].name) + " · THROUGH WEBSITE";
     add(lab("Date","तारीख"), fmtDate(date)); add(lab("Departure","वेळ"), S.time);
     add(lab("Car","गाडी"), tx(SHARING.cars[S.car].n));
     add(lab("Seats","सीट"), seats.map(s => `${s.c} (${inr(s.p)})`).join(", "));
     add(lab("Pickup","पिकअप"), $("#sh-pick").value); add(lab("Drop","ड्रॉप"), $("#sh-drop").value);
     const dirLabel = SHARING[S.dir].name[0];
-    record.type = `SHARING (${dirLabel}) · through website`;
-    record.bookingType = `SHARING (${dirLabel}) · through website`;
-    Object.assign(record, { date, time: S.time, car: SHARING.cars[S.car].n[0], seats: seats.map(s=>s.c), pickup: $("#sh-pick").value, drop: $("#sh-drop").value });
+    record.type = `SHARING (${dirLabel}) · THROUGH WEBSITE`;
+    record.bookingType = `SHARING (${dirLabel}) · THROUGH WEBSITE`;
+    Object.assign(record, {
+      date,
+      time: S.time,
+      route: `${$("#sh-pick").value} ते ${$("#sh-drop").value}`,
+      car: `${SHARING.cars[S.car].n[0]} - ₹${f.v}`,
+      vehicle: SHARING.cars[S.car].n[0],
+      seats: seats.map(s=>s.c),
+      pickup: $("#sh-pick").value,
+      drop: $("#sh-drop").value
+    });
   } else {
     const date = $("#cm-date").value, time = $("#cm-time").value, addr = $("#cm-addr").value.trim();
     if(S.tab === "perkm"){
@@ -1466,41 +1576,124 @@ function build(){
       setFieldAlert($("#cm-time"), $("#cm-time-alert"), "e_past_time");
       return fail("e_past_time", $("#cm-time"));
     }
-    if(S.tab === "oneway"){ const r = renderOneway.routes[S.ow]; svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]) + " (through website)"; add(lab("Vehicle","गाडी"), carShort(OW_CARS[r[2]][S.owCar])); record.type = `ONEWAY (${C[r[0]][0]} to ${C[r[1]][0]}) · through website`; record.bookingType = record.type; record.from = C[r[0]][0]; record.to = C[r[1]][0]; record.vehicle = carShort(OW_CARS[r[2]][S.owCar]); }
-    if(S.tab === "airport"){ svc = lab("Airport","एअरपोर्ट") + " · " + tx(AIRPORT[S.ap].n) + " (through website)"; add(lab("Vehicle","गाडी"), carShort(AIRPORT[S.ap].cars[S.apCar])); record.type = `AIRPORT (${AIRPORT[S.ap].n[0]}) · through website`; record.bookingType = record.type; record.route = AIRPORT[S.ap].n[0]; record.vehicle = carShort(AIRPORT[S.ap].cars[S.apCar]); }
+    if(S.tab === "oneway"){
+      const r = renderOneway.routes[S.ow];
+      const chosenCar = OW_CARS[r[2]][S.owCar];
+      const routeText = `${tx(C[r[0]])} ते ${tx(C[r[1]])}`;
+      const carText = carAppFormat(chosenCar);
+      svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]) + " · THROUGH WEBSITE";
+      add(lab("Vehicle","गाडी"), carShort(chosenCar));
+      record.type = `ONEWAY (${C[r[0]][0].toUpperCase()} TO ${C[r[1]][0].toUpperCase()}) · THROUGH WEBSITE`;
+      record.bookingType = record.type;
+      record.route = routeText;
+      record.from = C[r[0]][0];
+      record.to = C[r[1]][0];
+      record.car = carText;
+      record.vehicle = carText;
+    }
+    if(S.tab === "airport"){
+      const chosenCar = AIRPORT[S.ap].cars[S.apCar];
+      const routeText = tx(AIRPORT[S.ap].n);
+      const carText = carAppFormat(chosenCar);
+      svc = lab("Airport","एअरपोर्ट") + " · " + routeText + " · THROUGH WEBSITE";
+      add(lab("Vehicle","गाडी"), carShort(chosenCar));
+      record.type = `AIRPORT (${AIRPORT[S.ap].n[0].toUpperCase()}) · THROUGH WEBSITE`;
+      record.bookingType = record.type;
+      record.route = routeText;
+      record.car = carText;
+      record.vehicle = carText;
+    }
     if(S.tab === "perkm"){
       const kmFromVal = $("#km-from").value.trim(), kmToVal = $("#km-to").value.trim();
-      svc = lab("Per km cab","प्रति किमी गाडी") + " · " + (S.trip===2 ? lab("Round trip","येऊन-जाऊन") : lab("One way","एका बाजूने")) + " (through website)";
+      const routeText = `${kmFromVal} ते ${kmToVal}`;
+      const carText = `${FLEET[S.kmCar].n} (${$("#km-km").value} km) - ₹${f.v}`;
+      svc = lab("Per km cab","प्रति किमी गाडी") + " · " + (S.trip===2 ? lab("Round trip","येऊन-जाऊन") : lab("One way","एका बाजूने")) + " · THROUGH WEBSITE";
       add(lab("Vehicle","गाडी"), `${FLEET[S.kmCar].n} (${inr(FLEET[S.kmCar].r)}/km)`);
       add(lab("Route","रूट"), `${kmFromVal} → ${kmToVal}`);
       add(lab("Distance","अंतर"), `${$("#km-km").value} km${S.trip===2 ? " × 2" : ""}`);
-      record.type = `PER KM (${kmFromVal} to ${kmToVal}) · through website`;
+      record.type = `PER KM (${kmFromVal.toUpperCase()} TO ${kmToVal.toUpperCase()}) · THROUGH WEBSITE`;
       record.bookingType = record.type;
-      Object.assign(record, { vehicle: FLEET[S.kmCar].n, ratePerKm: FLEET[S.kmCar].r, from: kmFromVal, to: kmToVal, distanceKm: +$("#km-km").value, tripType: S.trip===2 ? "round" : "oneway" });
+      Object.assign(record, {
+        route: routeText,
+        car: carText,
+        vehicle: carText,
+        ratePerKm: FLEET[S.kmCar].r,
+        from: kmFromVal,
+        to: kmToVal,
+        distanceKm: +$("#km-km").value,
+        tripType: S.trip===2 ? "round" : "oneway"
+      });
     }
-    if(S.tab === "darshan"){ svc = lab("Nashik Darshan","नाशिक दर्शन") + " (through website)"; add(lab("Vehicle","गाडी"), carShort(DARSHAN_CARS[S.ds])); record.type = "NASHIK DARSHAN · through website"; record.bookingType = record.type; record.vehicle = carShort(DARSHAN_CARS[S.ds]); }
-    if(S.tab === "packages"){ const p = PACKAGES[S.pk]; svc = lab("Package","पॅकेज") + " · " + tx(p.n) + " " + lab("return","रिटर्न") + " (through website)";
-      if(p.perkm){ add(lab("Vehicle","गाडी"), `${FLEET[S.pkKmCar].n} (${inr(FLEET[S.pkKmCar].r)}/km)`); add(lab("Distance","अंतर"), $("#pk-km").value + " km"); record.vehicle = FLEET[S.pkKmCar].n; record.distanceKm = +$("#pk-km").value; }
-      else { add(lab("Vehicle","गाडी"), carShort(p.cars[S.pkCar])); record.vehicle = carShort(p.cars[S.pkCar]); }
-      record.type = `PACKAGE (${p.n[0]}) · through website`;
+    if(S.tab === "darshan"){
+      const chosenCar = DARSHAN_CARS[S.ds];
+      const carText = carAppFormat(chosenCar);
+      svc = lab("Nashik Darshan","नाशिक दर्शन") + " · THROUGH WEBSITE";
+      add(lab("Vehicle","गाडी"), carShort(chosenCar));
+      record.type = "NASHIK DARSHAN · THROUGH WEBSITE";
       record.bookingType = record.type;
+      record.route = tx(["Nashik Darshan (Full Day)","नाशिक दर्शन (पूर्ण दिवस)"]);
+      record.car = carText;
+      record.vehicle = carText;
+    }
+    if(S.tab === "packages"){
+      const p = PACKAGES[S.pk];
+      const routeText = tx(p.n);
+      svc = lab("Package","पॅकेज") + " · " + routeText + " " + lab("return","रिटर्न") + " · THROUGH WEBSITE";
+      let carText = "";
+      if(p.perkm){
+        carText = `${FLEET[S.pkKmCar].n} (${$("#pk-km").value} km) - ₹${f.v}`;
+        add(lab("Vehicle","गाडी"), `${FLEET[S.pkKmCar].n} (${inr(FLEET[S.pkKmCar].r)}/km)`);
+        add(lab("Distance","अंतर"), $("#pk-km").value + " km");
+        record.distanceKm = +$("#pk-km").value;
+      } else {
+        carText = carAppFormat(p.cars[S.pkCar]);
+        add(lab("Vehicle","गाडी"), carShort(p.cars[S.pkCar]));
+      }
+      record.type = `PACKAGE (${p.n[0].toUpperCase()}) · THROUGH WEBSITE`;
+      record.bookingType = record.type;
+      record.route = routeText;
+      record.car = carText;
+      record.vehicle = carText;
       record.packageName = p.n[0];
     }
-    if(S.tab === "buses"){ svc = lab("Bus inquiry","बस चौकशी") + " (through website)"; add(lab("Bus","बस"), $("#bs-cap").value);
-      add(lab("Route","रूट"), $("#bs-from").value.trim() + " → " + $("#bs-to").value.trim()); add(lab("Details","तपशील"), $("#bs-msg").value.trim());
-      record.type = `BUS (${$("#bs-from").value.trim()} to ${$("#bs-to").value.trim()}) · through website`;
+    if(S.tab === "buses"){
+      const routeText = `${$("#bs-from").value.trim()} ते ${$("#bs-to").value.trim()}`;
+      const carText = $("#bs-cap").value;
+      svc = lab("Bus inquiry","बस चौकशी") + " · THROUGH WEBSITE";
+      add(lab("Bus","बस"), carText);
+      add(lab("Route","रूट"), $("#bs-from").value.trim() + " → " + $("#bs-to").value.trim());
+      add(lab("Details","तपशील"), $("#bs-msg").value.trim());
+      record.type = `BUS (${$("#bs-from").value.trim().toUpperCase()} TO ${$("#bs-to").value.trim().toUpperCase()}) · THROUGH WEBSITE`;
       record.bookingType = record.type;
-      Object.assign(record, { busSize: $("#bs-cap").value, from: $("#bs-from").value.trim(), to: $("#bs-to").value.trim(), details: $("#bs-msg").value.trim() });
+      Object.assign(record, {
+        route: routeText,
+        car: carText,
+        vehicle: carText,
+        busSize: carText,
+        from: $("#bs-from").value.trim(),
+        to: $("#bs-to").value.trim(),
+        details: $("#bs-msg").value.trim()
+      });
     }
-    add(lab("Date","तारीख"), fmtDate(date)); add(lab("Pickup time","पिकअप वेळ"), fmtTime(time)); if(S.tab !== "buses") add(lab("Pickup address","पिकअप पत्ता"), addr);
-    if(latestLocation) add(lab("Current location","सध्याचे लोकेशन"), latestLocation.mapLink);
-    Object.assign(record, { date, time, pickupAddress: addr, currentLocation: latestLocation });
+    add(lab("Date","तारीख"), fmtDate(date));
+    add(lab("Pickup time","पिकअप वेळ"), fmtTime(time));
+    if(S.tab !== "buses") add(lab("Pickup address","पिकअप पत्ता"), addr);
+    if(latestLocation) add(lab("Current location","वर्तमान स्थान (Location)"), latestLocation.formatted);
+
+    const locText = latestLocation ? latestLocation.formatted : (addr || "");
+    Object.assign(record, {
+      date,
+      time,
+      location: locText,
+      pickupAddress: addr,
+      currentLocation: latestLocation
+    });
   }
   if(!name) return fail("e_name", $("#cu-name"));
   if(!/^[6-9]\d{9}$/.test(phone)) return fail("e_phone", $("#cu-phone"));
   if(f.v !== null) add(f.est ? lab("Estimated fare","अंदाजे भाडे") : lab("Fare","भाडे"), inr(f.v));
   add(lab("Name","नाव"), name); add(lab("Mobile","मोबाईल"), phone);
-  add(lab("Booked via","बुकिंग माध्यम"), "through website");
+  add(lab("Booked via","बुकिंग माध्यम"), "THROUGH WEBSITE");
   return {
     text: `${lab("*New booking request — Gurukrupa Tours*","*नवीन बुकिंग विनंती — गुरुकृपा टूर्स*")}\n${svc}\n\n` + lines.join("\n"),
     record
@@ -1557,7 +1750,7 @@ function applyLang(l){
   $$("[data-t]").forEach(el => { const v = T[el.dataset.t]; if(v) el.textContent = v[L]; });
   $$("[data-ph]").forEach(el => { const v = T[el.dataset.ph]; if(v) el.placeholder = v[L]; });
   renderTabs(); renderSharing(); renderOneway(); renderAirport(); renderPerkm(); renderDarshan(); renderPackages(); renderBuses(); renderPage();
-  setTab(S.tab);
+  setTab(S.tab, false, true);
   try{ localStorage.setItem("gk_lang", L?"mr":"en"); }catch(e){}
   requestAnimationFrame(() => requestAnimationFrame(() => {
     window.scrollTo(0, savedScrollY);
@@ -1608,8 +1801,8 @@ $("#cu-phone").addEventListener("input", e => { e.target.value = e.target.value.
 $$("[data-l]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.l)));
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]"); if(o){ e.preventDefault(); setTab(o.dataset.open, true); return; }
-  const k = e.target.closest("[data-km]"); if(k){ S.kmCar = +k.dataset.km; renderPerkm(); setTab("perkm", true); return; }
-  const p = e.target.closest("[data-pkg]"); if(p){ e.preventDefault(); S.pk = +p.dataset.pkg; renderPackages(); setTab("packages", true); return; }
+  const k = e.target.closest("[data-km]"); if(k){ setTab("perkm", true); S.kmCar = +k.dataset.km; renderPerkm(); update(); return; }
+  const p = e.target.closest("[data-pkg]"); if(p){ e.preventDefault(); setTab("packages", true); S.pk = +p.dataset.pkg; renderPackages(); update(); return; }
 });
 const hdr = $("#hdr"); const onScroll = () => hdr.classList.toggle("solid", scrollY > 30); addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
