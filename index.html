@@ -348,6 +348,52 @@ html[lang="mr"] .fld > span{font-size:14px}
 .fld select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2356617a' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--n950);box-shadow:0 0 0 3px rgba(6,15,30,.14)}
 .fld textarea{min-height:70px;resize:vertical}
+
+/* inline red alert for back-dated date / time */
+.fld input.invalid-dt,
+.fld input.invalid-dt:focus{
+  border-color:#d92d20 !important;
+  background:#fff5f5 !important;
+  box-shadow:0 0 0 3px rgba(217,45,32,.18) !important;
+}
+.dt-alert{
+  display:none;
+  margin-top:4px;
+  padding:7px 10px;
+  border-radius:8px;
+  background:#fee4e2;
+  border:1px solid #f04438;
+  color:#b42318;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.35;
+}
+.dt-alert.on{display:block}
+html[lang="mr"] .dt-alert{font-size:13.5px}
+
+/* single current location send button for non-sharing portals */
+.loc-send-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:8px;
+  margin-bottom:12px;
+  padding:10px 14px;
+  border-radius:var(--r-sm);
+  border:1.5px solid var(--n900);
+  background:#f4f7fb;
+  color:var(--n950);
+  font-size:13.5px;
+  font-weight:700;
+  transition:all .18s;
+}
+.loc-send-btn:hover{background:var(--n950);color:#fff}
+.loc-send-btn.sent{background:#ecfdf3;border-color:#15803d;color:#166534}
+.loc-send-btn svg{width:17px;height:17px;flex:none}
+html[lang="mr"] .loc-send-btn{font-size:14.5px}
+
 .seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mist);border-radius:var(--r-sm);padding:4px;gap:4px;margin-bottom:12px}
 .seg button{padding:9px 6px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--slate);transition:all .15s}
 html[lang="mr"] .seg button{font-size:15px}
@@ -356,7 +402,7 @@ html[lang="mr"] .seg button{font-size:15px}
 /* uniform black/dark selected color across all chips */
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .chip{border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 6px;font-size:13.5px;font-weight:600;color:var(--ink);background:#fff;transition:all .15s}
-.chip:hover{border-color:var(--n950)}
+.chip:hover{border-color:var(--n900)}
 .chip[aria-pressed="true"]{background:var(--n950);border-color:var(--n950);color:#fff}
 
 .hint{font-size:12.5px;color:var(--slate);margin-top:-4px;margin-bottom:12px}
@@ -672,10 +718,18 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
               <label class="fld"><span data-t="lbl_drop">Drop point</span><select id="sh-drop"></select></label>
             </div>
             <div class="row two">
-              <label class="fld"><span data-t="lbl_date">Travel date</span><input type="date" id="sh-date"></label>
+              <label class="fld">
+                <span data-t="lbl_date">Travel date</span>
+                <input type="date" id="sh-date">
+                <span class="dt-alert" id="sh-date-alert" role="alert"></span>
+              </label>
               <label class="fld"><span data-t="lbl_car">Car</span><select id="sh-car"></select></label>
             </div>
-            <div class="fld" style="margin-bottom:12px"><span data-t="lbl_dep">Departure time</span><div class="chips" id="sh-times" role="group"></div></div>
+            <div class="fld" style="margin-bottom:12px">
+              <span data-t="lbl_dep">Departure time</span>
+              <div class="chips" id="sh-times" role="group"></div>
+              <span class="dt-alert" id="sh-time-alert" role="alert"></span>
+            </div>
             <div class="ladies-note" id="sh-ladies"><svg width="18" height="18"><use href="#i-woman"/></svg><span data-t="ladies_note">Ladies special: only women travellers in this cab.</span></div>
             <div class="fld"><span data-t="lbl_seats">Choose your seats</span></div>
             <div class="car" id="sh-car-map"><span class="front-label" data-t="front">Front</span></div>
@@ -683,20 +737,23 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
 
           <!-- One way -->
           <div class="pane" role="tabpanel" id="p-oneway" data-pane="oneway" hidden>
-            <label class="fld" style="margin-bottom:12px"><span data-t="lbl_route">Route</span><select id="ow-route"></select></label>
+            <label class="fld" style="margin-bottom:4px"><span data-t="lbl_route">Route</span><select id="ow-route"></select></label>
+            <button type="button" class="loc-send-btn" data-loc-btn="oneway"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ow-cars" style="grid-template-columns:1fr" role="group"></div></div>
             <p class="hint" data-t="toll_inc">Toll is included in every one-way fare.</p>
           </div>
 
           <!-- Airport -->
           <div class="pane" role="tabpanel" id="p-airport" data-pane="airport" hidden>
-            <label class="fld" style="margin-bottom:12px"><span data-t="lbl_route">Route</span><select id="ap-route"></select></label>
+            <label class="fld" style="margin-bottom:4px"><span data-t="lbl_route">Route</span><select id="ap-route"></select></label>
+            <button type="button" class="loc-send-btn" data-loc-btn="airport"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ap-cars" style="grid-template-columns:1fr" role="group"></div></div>
           </div>
 
           <!-- Per km -->
           <div class="pane" role="tabpanel" id="p-perkm" data-pane="perkm" hidden>
-            <label class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><select id="km-car"></select></label>
+            <label class="fld" style="margin-bottom:4px"><span data-t="lbl_vehicle">Vehicle</span><select id="km-car"></select></label>
+            <button type="button" class="loc-send-btn" data-loc-btn="perkm"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
             <div class="row two">
               <label class="fld"><span data-t="lbl_from">From</span><input type="text" id="km-from" data-ph="ph_from" placeholder="e.g. Nashik"></label>
               <label class="fld"><span data-t="lbl_to">To</span><input type="text" id="km-to" data-ph="ph_to" placeholder="e.g. Goa"></label>
@@ -712,12 +769,14 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <!-- Darshan -->
           <div class="pane" role="tabpanel" id="p-darshan" data-pane="darshan" hidden>
             <p class="hint" style="margin-top:0" data-t="darshan_hint">Full-day tour: Trimbakeshwar, Swami Samarth Gurupeeth, Anjaneri, Panchavati, Tapovan and more.</p>
+            <button type="button" class="loc-send-btn" data-loc-btn="darshan"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
             <div class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="ds-cars" style="grid-template-columns:1fr" role="group"></div></div>
           </div>
 
           <!-- Packages -->
           <div class="pane" role="tabpanel" id="p-packages" data-pane="packages" hidden>
-            <label class="fld" style="margin-bottom:12px"><span data-t="lbl_package">Package</span><select id="pk-route"></select></label>
+            <label class="fld" style="margin-bottom:4px"><span data-t="lbl_package">Package</span><select id="pk-route"></select></label>
+            <button type="button" class="loc-send-btn" data-loc-btn="packages"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
             <div class="fld" style="margin-bottom:12px" id="pk-cars-wrap"><span data-t="lbl_vehicle">Vehicle</span><div class="chips" id="pk-cars" style="grid-template-columns:1fr" role="group"></div></div>
             <div id="pk-km-wrap" hidden>
               <label class="fld" style="margin-bottom:12px"><span data-t="lbl_vehicle">Vehicle</span><select id="pk-kmcar"></select></label>
@@ -728,7 +787,8 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
 
           <!-- Buses -->
           <div class="pane" role="tabpanel" id="p-buses" data-pane="buses" hidden>
-            <label class="fld" style="margin-bottom:12px"><span data-t="lbl_bus">Bus size</span><select id="bs-cap"></select></label>
+            <label class="fld" style="margin-bottom:4px"><span data-t="lbl_bus">Bus size</span><select id="bs-cap"></select></label>
+            <button type="button" class="loc-send-btn" data-loc-btn="buses"><svg><use href="#i-gps"/></svg><span data-t="loc_send">Current location send</span></button>
             <div class="row two">
               <label class="fld"><span data-t="lbl_from">From</span><input type="text" id="bs-from" data-ph="ph_from" placeholder="e.g. Nashik"></label>
               <label class="fld"><span data-t="lbl_to">To</span><input type="text" id="bs-to" data-ph="ph_to" placeholder="e.g. Goa"></label>
@@ -739,8 +799,16 @@ html[lang="mr"] .why h3{font-size:17.5px;font-weight:600}
           <!-- common trip fields -->
           <div class="pane" id="common-trip" style="padding-top:0;padding-bottom:0">
             <div class="row two">
-              <label class="fld"><span data-t="lbl_date">Travel date</span><input type="date" id="cm-date"></label>
-              <label class="fld"><span data-t="lbl_time">Pickup time</span><input type="time" id="cm-time"></label>
+              <label class="fld">
+                <span data-t="lbl_date">Travel date</span>
+                <input type="date" id="cm-date">
+                <span class="dt-alert" id="cm-date-alert" role="alert"></span>
+              </label>
+              <label class="fld">
+                <span data-t="lbl_time">Pickup time</span>
+                <input type="time" id="cm-time">
+                <span class="dt-alert" id="cm-time-alert" role="alert"></span>
+              </label>
             </div>
             <label class="fld" style="margin-bottom:12px" id="cm-addr-wrap"><span data-t="lbl_addr">Pickup address</span><input type="text" id="cm-addr" data-ph="ph_addr" placeholder="Area, landmark"></label>
           </div>
@@ -1034,6 +1102,10 @@ const T = {
  lbl_dep:["Departure time","सुटण्याची वेळ"], lbl_seats:["Choose your seats","तुमच्या सीट निवडा"], front:["Front","पुढची बाजू"],
  ladies_note:["Ladies special: only women travellers in this cab.","लेडीज स्पेशल: या गाडीत फक्त महिला प्रवासी."],
  lbl_route:["Route","रूट"], lbl_vehicle:["Vehicle","गाडी"], toll_inc:["Toll is included in every one-way fare.","सर्व वन-वे भाड्यात टोल समाविष्ट आहे."],
+ loc_send:["Current location send","Current location send"],
+ loc_fetching:["Fetching current location...","सध्याचे लोकेशन घेत आहे..."],
+ loc_sent:["Current location added","Current location added"],
+ loc_denied:["Location permission denied. Allow GPS or type address.","लोकेशन परवानगी दिली नाही. GPS सुरू करा किंवा पत्ता लिहा."],
  lbl_from:["From","कुठून"], lbl_to:["To","कुठे"], trip_one:["One way","एका बाजूने"], trip_round:["Round trip","येऊन-जाऊन"],
  lbl_km:["Distance (km)","अंतर (किमी)"], km_hint:["Enter your route distance in km to see estimated fare.","अंदाजे भाड्यासाठी रूटचे अंतर किमीमध्ये टाका."],
  lbl_km_rt:["Total distance, both ways (km)","एकूण अंतर, येऊन-जाऊन (किमी)"],
@@ -1070,9 +1142,9 @@ const T = {
  ft_map:["Open in Google Maps","गुगल मॅपवर पहा"], ft_cities:["Nashik · Pune · Mumbai · Shirdi · Sambhajinagar","नाशिक · पुणे · मुंबई · शिर्डी · संभाजीनगर"],
  cta_wa:["WhatsApp us","व्हॉट्सॲप करा"], m_call:["Call","कॉल"], m_book:["Book a ride","राईड बुक करा"],
  e_name:["Enter your name.","तुमचे नाव लिहा."], e_phone:["Enter a 10-digit mobile number.","१० अंकी मोबाईल नंबर लिहा."], e_date:["Choose a travel date.","प्रवासाची तारीख निवडा."],
- e_past_date:["Past dates are not allowed. Choose today or a future date.","मागील तारीख घेता येणार नाही. आजची किंवा पुढील तारीख निवडा."],
+ e_past_date:["Back-dated date is not allowed! Select today or a future date.","मागील तारीख निवडता येणार नाही! आजची किंवा पुढील तारीख निवडा."],
  e_time:["Choose a time.","वेळ निवडा."],
- e_past_time:["Past time is not allowed for today. Choose a future time.","आजच्या तारखेसाठी निघून गेलेली वेळ घेता येणार नाही. पुढील वेळ निवडा."],
+ e_past_time:["Back-dated time is not allowed for today! Select a future time.","आजसाठी निघून गेलेली वेळ निवडता येणार नाही! पुढील वेळ निवडा."],
  e_seat:["Choose at least one seat.","किमान एक सीट निवडा."], e_dep:["Choose a departure time.","सुटण्याची वेळ निवडा."],
  e_km:["Enter the distance in km.","अंतर किमीमध्ये लिहा."], e_route:["Enter From and To points.","कुठून आणि कुठे जायचे ते लिहा."], e_bus:["Enter where the bus starts and goes.","बस कुठून कुठे जाणार ते लिहा."],
  driver:["Driver","ड्रायव्हर"]
@@ -1111,6 +1183,117 @@ function chipGroup(el, items, sel, onPick){
 const carLabel = c => tx(c[0]) + (c[1] ? " · " + tx(c[1]) : "") + " — " + inr(c[2]);
 const carShort = c => tx(c[0]) + (c[1] ? " (" + tx(c[1]) + ")" : "");
 
+/* ---------------- inline red alert helpers ---------------- */
+function setFieldAlert(inputEl, alertEl, msgKey){
+  if(msgKey){
+    if(inputEl) inputEl.classList.add("invalid-dt");
+    if(alertEl){ alertEl.textContent = t(msgKey); alertEl.classList.add("on"); }
+  } else {
+    if(inputEl) inputEl.classList.remove("invalid-dt");
+    if(alertEl){ alertEl.textContent = ""; alertEl.classList.remove("on"); }
+  }
+}
+
+function validateSharingDateTime(){
+  const dEl = $("#sh-date");
+  const dAlert = $("#sh-date-alert");
+  const tAlert = $("#sh-time-alert");
+  const t0 = today();
+  dEl.min = t0;
+  let ok = true;
+
+  if(dEl.value && dEl.value < t0){
+    setFieldAlert(dEl, dAlert, "e_past_date");
+    dEl.value = t0;
+    ok = false;
+  } else {
+    setFieldAlert(dEl, dAlert, null);
+  }
+
+  const effDate = dEl.value || t0;
+  if(S.time && isPastTimeForDate(effDate, parse12hTo24h(S.time))){
+    setFieldAlert(null, tAlert, "e_past_time");
+    S.time = null;
+    ok = false;
+  } else {
+    setFieldAlert(null, tAlert, null);
+  }
+  return ok;
+}
+
+function validateCommonDateTime(){
+  const dEl = $("#cm-date");
+  const tEl = $("#cm-time");
+  const dAlert = $("#cm-date-alert");
+  const tAlert = $("#cm-time-alert");
+  const t0 = today();
+  dEl.min = t0;
+  let ok = true;
+
+  if(dEl.value && dEl.value < t0){
+    setFieldAlert(dEl, dAlert, "e_past_date");
+    dEl.value = t0;
+    ok = false;
+  } else {
+    setFieldAlert(dEl, dAlert, null);
+  }
+
+  const effDate = dEl.value || t0;
+  if(tEl.value && isPastTimeForDate(effDate, tEl.value)){
+    setFieldAlert(tEl, tAlert, "e_past_time");
+    ok = false;
+  } else {
+    setFieldAlert(tEl, tAlert, null);
+  }
+  return ok;
+}
+
+/* ---------------- current location send for non-sharing portals ---------------- */
+let latestLocation = null;
+
+function sendCurrentLocationForTab(tabName, btnEl){
+  if(!navigator.geolocation){
+    setFieldAlert(null, $("#cm-date-alert"), null);
+    $("#err").textContent = t("loc_denied");
+    $("#err").classList.add("on");
+    return;
+  }
+  const span = btnEl ? btnEl.querySelector("span") : null;
+  const origText = span ? span.textContent : t("loc_send");
+  if(span) span.textContent = t("loc_fetching");
+  $("#err").classList.remove("on");
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      const mapLink = `https://maps.google.com/?q=${lat},${lng}`;
+      latestLocation = { lat, lng, mapLink };
+
+      if(tabName === "buses"){
+        const cur = $("#bs-msg").value.trim();
+        const locLine = `Current Location: ${mapLink} (${lat}, ${lng})`;
+        if(!cur.includes(mapLink)){
+          $("#bs-msg").value = cur ? `${cur}\n${locLine}` : locLine;
+        }
+      } else {
+        $("#cm-addr").value = `Current Location: ${mapLink} (${lat}, ${lng})`;
+      }
+
+      if(btnEl){
+        btnEl.classList.add("sent");
+        if(span) span.textContent = t("loc_sent");
+      }
+    },
+    () => {
+      if(span) span.textContent = origText;
+      $("#err").textContent = t("loc_denied");
+      $("#err").classList.add("on");
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
 /* ---------------- state ---------------- */
 const S = { tab:"sharing", dir:"np", car:0, time:null, seats:new Set(), ow:0, owCar:0, ap:0, apCar:0, kmCar:0, trip:1, ds:0, pk:0, pkCar:0, pkKmCar:0 };
 
@@ -1138,7 +1321,21 @@ function renderSharing(){
   if(renderSharing.sameDir === S.dir){ $("#sh-pick").selectedIndex = Math.max(0,keepP); $("#sh-drop").selectedIndex = Math.max(0,keepD); }
   renderSharing.sameDir = S.dir;
   $("#sh-car").innerHTML = SHARING.cars.map((c,i) => `<option value="${i}" ${i===S.car?"selected":""}>${tx(c.n)}</option>`).join("");
-  chipGroup($("#sh-times"), r.times, r.times.indexOf(S.time), i => { S.time = r.times[i]; renderSharing(); update(); });
+  chipGroup($("#sh-times"), r.times, r.times.indexOf(S.time), i => {
+    const chosenTime = r.times[i];
+    const effDate = $("#sh-date").value || today();
+    if(isPastTimeForDate(effDate, parse12hTo24h(chosenTime))){
+      setFieldAlert(null, $("#sh-time-alert"), "e_past_time");
+      S.time = null;
+      renderSharing();
+      update();
+      return;
+    }
+    setFieldAlert(null, $("#sh-time-alert"), null);
+    S.time = chosenTime;
+    renderSharing();
+    update();
+  });
   const car = SHARING.cars[S.car];
   $("#sh-ladies").classList.toggle("on", !!car.ladies);
   const map = $("#sh-car-map");
@@ -1230,10 +1427,16 @@ function build(){
   if(S.tab === "sharing"){
     const date = $("#sh-date").value, seats = seatList();
     if(!date) return fail("e_date", $("#sh-date"));
-    if(date < today()) return fail("e_past_date", $("#sh-date"));
+    if(date < today()){
+      setFieldAlert($("#sh-date"), $("#sh-date-alert"), "e_past_date");
+      return fail("e_past_date", $("#sh-date"));
+    }
     if(!S.time) return fail("e_dep", $("#sh-times .chip"));
     const dep24 = parse12hTo24h(S.time);
-    if(isPastTimeForDate(date, dep24)) return fail("e_past_time", $("#sh-times .chip"));
+    if(isPastTimeForDate(date, dep24)){
+      setFieldAlert(null, $("#sh-time-alert"), "e_past_time");
+      return fail("e_past_time", $("#sh-times .chip"));
+    }
     if(!seats.length) return fail("e_seat", $("#sh-car-map .seat:not(.driver)"));
     svc = lab("Sharing cab","शेअरिंग कॅब") + " · " + tx(SHARING[S.dir].name) + " (through website)";
     add(lab("Date","तारीख"), fmtDate(date)); add(lab("Departure","वेळ"), S.time);
@@ -1254,9 +1457,15 @@ function build(){
     if(S.tab === "packages" && PACKAGES[S.pk].perkm && !(+$("#pk-km").value > 0)) return fail("e_km", $("#pk-km"));
     if(S.tab === "buses" && (!$("#bs-from").value.trim() || !$("#bs-to").value.trim())) return fail("e_bus", $("#bs-from").value.trim() ? $("#bs-to") : $("#bs-from"));
     if(!date) return fail("e_date", $("#cm-date"));
-    if(date < today()) return fail("e_past_date", $("#cm-date"));
+    if(date < today()){
+      setFieldAlert($("#cm-date"), $("#cm-date-alert"), "e_past_date");
+      return fail("e_past_date", $("#cm-date"));
+    }
     if(!time) return fail("e_time", $("#cm-time"));
-    if(isPastTimeForDate(date, time)) return fail("e_past_time", $("#cm-time"));
+    if(isPastTimeForDate(date, time)){
+      setFieldAlert($("#cm-time"), $("#cm-time-alert"), "e_past_time");
+      return fail("e_past_time", $("#cm-time"));
+    }
     if(S.tab === "oneway"){ const r = renderOneway.routes[S.ow]; svc = lab("One-way taxi","वन-वे टॅक्सी") + " · " + tx(C[r[0]]) + " → " + tx(C[r[1]]) + " (through website)"; add(lab("Vehicle","गाडी"), carShort(OW_CARS[r[2]][S.owCar])); record.type = `ONEWAY (${C[r[0]][0]} to ${C[r[1]][0]}) · through website`; record.bookingType = record.type; record.from = C[r[0]][0]; record.to = C[r[1]][0]; record.vehicle = carShort(OW_CARS[r[2]][S.owCar]); }
     if(S.tab === "airport"){ svc = lab("Airport","एअरपोर्ट") + " · " + tx(AIRPORT[S.ap].n) + " (through website)"; add(lab("Vehicle","गाडी"), carShort(AIRPORT[S.ap].cars[S.apCar])); record.type = `AIRPORT (${AIRPORT[S.ap].n[0]}) · through website`; record.bookingType = record.type; record.route = AIRPORT[S.ap].n[0]; record.vehicle = carShort(AIRPORT[S.ap].cars[S.apCar]); }
     if(S.tab === "perkm"){
@@ -1284,7 +1493,8 @@ function build(){
       Object.assign(record, { busSize: $("#bs-cap").value, from: $("#bs-from").value.trim(), to: $("#bs-to").value.trim(), details: $("#bs-msg").value.trim() });
     }
     add(lab("Date","तारीख"), fmtDate(date)); add(lab("Pickup time","पिकअप वेळ"), fmtTime(time)); if(S.tab !== "buses") add(lab("Pickup address","पिकअप पत्ता"), addr);
-    Object.assign(record, { date, time, pickupAddress: addr });
+    if(latestLocation) add(lab("Current location","सध्याचे लोकेशन"), latestLocation.mapLink);
+    Object.assign(record, { date, time, pickupAddress: addr, currentLocation: latestLocation });
   }
   if(!name) return fail("e_name", $("#cu-name"));
   if(!/^[6-9]\d{9}$/.test(phone)) return fail("e_phone", $("#cu-phone"));
@@ -1365,26 +1575,27 @@ $("#tabs").addEventListener("keydown", e => {
 $$("[data-dir]").forEach(b => b.addEventListener("click", () => { S.dir = b.dataset.dir; S.time = null; renderSharing(); update(); }));
 $("#sh-car").addEventListener("change", e => { S.car = +e.target.value; S.seats.clear(); renderSharing(); update(); });
 $("#sh-car-map").addEventListener("click", e => { const b = e.target.closest("[data-seat]"); if(!b) return; const c = b.dataset.seat; S.seats.has(c) ? S.seats.delete(c) : S.seats.add(c); b.setAttribute("aria-pressed", S.seats.has(c)); $("#err").classList.remove("on"); update(); });
-["#sh-date","#cm-date"].forEach(sel => {
-  $(sel).addEventListener("change", e => {
-    const t0 = today();
-    e.target.min = t0;
-    if(e.target.value && e.target.value < t0){
-      e.target.value = t0;
-      fail("e_past_date", e.target);
-    } else {
-      $("#err").classList.remove("on");
-    }
-  });
+
+$("#sh-date").addEventListener("change", () => {
+  validateSharingDateTime();
+  renderSharing();
+  $("#err").classList.remove("on");
 });
-$("#cm-time").addEventListener("change", e => {
-  const dVal = $("#cm-date").value || today();
-  if(e.target.value && isPastTimeForDate(dVal, e.target.value)){
-    fail("e_past_time", e.target);
-  } else {
-    $("#err").classList.remove("on");
-  }
+
+$("#cm-date").addEventListener("change", () => {
+  validateCommonDateTime();
+  $("#err").classList.remove("on");
 });
+
+$("#cm-time").addEventListener("change", () => {
+  validateCommonDateTime();
+  $("#err").classList.remove("on");
+});
+
+$$("[data-loc-btn]").forEach(btn => {
+  btn.addEventListener("click", () => sendCurrentLocationForTab(btn.dataset.locBtn, btn));
+});
+
 $("#ow-route").addEventListener("change", e => { S.ow = +e.target.value; renderOneway(); update(); });
 $("#ap-route").addEventListener("change", e => { S.ap = +e.target.value; renderAirport(); update(); });
 $("#km-car").addEventListener("change", e => { S.kmCar = +e.target.value; update(); });
